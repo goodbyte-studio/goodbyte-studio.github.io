@@ -1,25 +1,11 @@
-# Magic Apply - Jobs
+# Goodbyte Studio
 
-> Free, open-source tool that finds jobs on LinkedIn, applies with Easy Apply, and fills in company career-site application forms. It runs on the user's own computer, works through their own accounts, and keeps no data after it is closed. It is a beta under the MIT License, and it is not affiliated with LinkedIn or Google.
+Independent studio portfolio. Current public and in-development products are clearly labeled on the [official portfolio](https://goodbyte-studio.github.io/).
 
-Automating LinkedIn is against LinkedIn's rules and can lead to account restrictions. The guides below say so plainly and cover the daily Easy Apply limit, how the tool behaves on company websites, and what it does not claim to do.
+- [NovelForge](https://goodbyte-studio.github.io/NovelForge/): local-first novel writing and worldbuilding.
+- [Open Browser](https://github.com/goodbyte-studio/Open-Browser): Android development preview.
+- [Brief to Page](https://github.com/goodbyte-studio/brief-to-page-app): development preview of an editorial publishing studio.
+- [PaperFill](https://goodbyte-studio.github.io/paper-fill-site/): PDF form-filling product in development.
+- [TaleFM](https://goodbyte-studio.github.io/talefm-site/): interactive fiction concept.
 
-## Guides
-
-- [How to auto apply on LinkedIn (free, step by step)](https://goodbyte-studio.github.io/Magic-Apply-Jobs/how-to-auto-apply-on-linkedin/): download, set up a profile, choose a search and start a supervised run.
-- [LinkedIn Easy Apply limit](https://goodbyte-studio.github.io/Magic-Apply-Jobs/linkedin-easy-apply-limit/): what people report about the daily limit, and how the tool carries on with company sites when it is reached.
-- [Is LinkedIn auto apply safe?](https://goodbyte-studio.github.io/Magic-Apply-Jobs/is-linkedin-auto-apply-safe/): LinkedIn's rules on automation, what raises the risk, and how to keep use modest.
-- [Auto apply on company career sites](https://goodbyte-studio.github.io/Magic-Apply-Jobs/apply-on-company-websites/): how it opens the employer's application, signs in with Google, fills the form, and where it hands over to you.
-- [Free LinkedIn auto apply tools compared](https://goodbyte-studio.github.io/Magic-Apply-Jobs/free-linkedin-auto-apply-tools/): subscription services, browser extensions and free open-source programs, with trade-offs.
-- [FAQ](https://goodbyte-studio.github.io/Magic-Apply-Jobs/faq/): cost, safety, limits, data, AI answers and setup.
-
-## Project
-
-- [Source code (MIT License)](https://github.com/goodbyte-studio/Magic-Apply-Jobs)
-- [Downloads (releases)](https://github.com/goodbyte-studio/Magic-Apply-Jobs/releases)
-- [Sitemap](https://goodbyte-studio.github.io/Magic-Apply-Jobs/sitemap.xml)
-
-## Studio
-
-- [Goodbyte Studio project portfolio](https://goodbyte-studio.github.io/goodbyte-studio-site/)
-- [NovelForge](https://goodbyte-studio.github.io/NovelForge/)
+No search placement or release date is guaranteed.

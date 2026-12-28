@@ -1,18 +1,13 @@
-# goodbyte-studio.github.io
+# Studio portfolio (working brand)
 
-The root of this GitHub Pages domain. It only holds what has to live at the root:
+Canonical candidate for the root GitHub Pages website. Studio portfolio source and host-root crawler files now share one repository. Brand name and domain remain provisional; do not change DNS until the owner supplies the new domain.
 
-- `robots.txt` lets every search engine and AI crawler in. Crawlers read `robots.txt` only from the root of a domain, so it cannot live inside a project site.
-- `llms.txt` is a short, plain-text summary of the project for AI tools.
-- A small landing page that points to the real website.
+The root preserves independent project Pages subpaths. Legacy /goodbyte-studio-site/ compatibility includes an explicit redirect and old assets but cannot take over the existing project site until GitHub serves the root fallback. Test publicly before retiring the legacy repository.
 
-The project itself, its website and its source are here: <https://github.com/goodbyte-studio/Magic-Apply-Jobs> and <https://goodbyte-studio.github.io/Magic-Apply-Jobs/>.
+Historical source: goodbyte-studio-site main e0bc05582. Its design is retained. Removed inactive products and private creator tools from the public directory; public or upcoming products are labeled accurately.
 
-These files are kept in the project repository under `site/root-domain/` and copied here.
+## Local testing
+Serve this folder with python -m http.server 8123. Run the migration smoke checks before publication. Never publish private app source, secrets or unverified feature claims. Product domains are independently configurable and may migrate later.
 
-## Goodbyte Studio
-
-- [Studio project portfolio](https://goodbyte-studio.github.io/goodbyte-studio-site/)
-- [NovelForge project website](https://goodbyte-studio.github.io/NovelForge/)
-
-The host-root robots file includes sitemap directives for the Magic Apply, NovelForge and studio sites.
+## Brand changes
+Replace the name in visible copy and metadata, the icon and social image together; validate canonical URLs, social cards, sitemap and all product links. Keep the stable project IDs and legacy routes.
