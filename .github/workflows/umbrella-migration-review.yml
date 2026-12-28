@@ -1,7 +1,7 @@
 name: Umbrella migration review
 on:
   push:
-    branches: ['review/umbrella-canonical-20261229']
+    branches: ['review/umbrella-canonical-20261229', 'review/talefm-landing-host-20261229']
   pull_request:
     paths:
       - index.html
@@ -11,6 +11,7 @@ on:
       - 404.html
       - 'assets/**'
       - 'goodbyte-studio-site/**'
+      - 'talefm-site/**'
       - 'tests/**'
       - .github/workflows/umbrella-migration-review.yml
 permissions:
@@ -28,3 +29,4 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/migration_static.py
       - run: python tests/migration_smoke.py
+      - run: python tests/talefm_host_smoke.py

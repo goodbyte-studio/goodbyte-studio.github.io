@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://goodbyte-studio.github.io/talefm-site/sitemap.xml
