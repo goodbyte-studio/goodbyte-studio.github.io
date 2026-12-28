@@ -37,3 +37,8 @@ Allow: /
 
 Sitemap: https://goodbyte-studio.github.io/NovelForge/sitemap.xml
 Sitemap: https://goodbyte-studio.github.io/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/Open-Browser/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/brief-to-page-app/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/paper-fill-site/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/adtivio-site/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/talefm-site/sitemap.xml
