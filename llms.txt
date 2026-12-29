@@ -3,7 +3,7 @@
 Independent studio portfolio. Current public and in-development products are clearly labeled on the [official portfolio](https://goodbyte-studio.github.io/).
 
 - [NovelForge](https://goodbyte-studio.github.io/NovelForge/): local-first novel writing and worldbuilding.
-- [Open Browser](https://goodbyte-studio.github.io/Open-Browser/): Android development preview.
+- [Open Browser](https://goodbyte-studio.github.io/Open-Browser/): Android development preview; Test 2 has a separate install identity and passed emulator tab-persistence acceptance.
 - [Brief to Page](https://goodbyte-studio.github.io/brief-to-page-app/): local-first publishing studio for finished articles, including reviewed local CSV or supported single-sheet XLSX batches and editable HTML export.
 - [PaperFill](https://goodbyte-studio.github.io/paper-fill-site/): PDF form-filling product in development.
 - [TaleFM](https://goodbyte-studio.github.io/talefm-site/): original fantasy narrative life-sim concept; game not publicly playable.
