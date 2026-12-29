@@ -8,6 +8,6 @@ Independent studio portfolio. Current public and in-development products are cle
 - [PaperFill](https://goodbyte-studio.github.io/paper-fill-site/): PDF form-filling product in development.
 - [TaleFM](https://goodbyte-studio.github.io/talefm-site/): interactive fiction concept.
 
-- [Adtivio](https://goodbyte-studio.github.io/adtivio-site/): public business concept page; no live enquiry or pricing claims.
+- [Adtivio](https://goodbyte-studio.github.io/adtivio-site/): multi-page agency website preview with web design, ecommerce, paid media, programmatic education, concept portfolio, provisional regional price guidance and calculator. No live enquiry collection.
 
 No search placement or release date is guaranteed.
