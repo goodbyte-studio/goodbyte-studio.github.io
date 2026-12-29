@@ -4,9 +4,9 @@ Independent studio portfolio. Current public and in-development products are cle
 
 - [NovelForge](https://goodbyte-studio.github.io/NovelForge/): local-first novel writing and worldbuilding.
 - [Open Browser](https://goodbyte-studio.github.io/Open-Browser/): Android development preview.
-- [Brief to Page](https://goodbyte-studio.github.io/brief-to-page-app/): local-first publishing studio for finished articles, including editable HTML export.
+- [Brief to Page](https://goodbyte-studio.github.io/brief-to-page-app/): local-first publishing studio for finished articles, including reviewed local CSV batches and editable HTML export.
 - [PaperFill](https://goodbyte-studio.github.io/paper-fill-site/): PDF form-filling product in development.
-- [TaleFM](https://goodbyte-studio.github.io/talefm-site/): interactive fiction concept.
+- [TaleFM](https://goodbyte-studio.github.io/talefm-site/): original fantasy narrative life-sim concept; game not publicly playable.
 
 - [Adtivio](https://goodbyte-studio.github.io/adtivio-site/): multi-page agency website preview with web design, ecommerce, paid media, programmatic education, concept portfolio, provisional regional price guidance and calculator. No live enquiry collection.
 
