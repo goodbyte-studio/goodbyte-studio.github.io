@@ -1,0 +1,72 @@
+import json,os,threading,functools,http.server,xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlsplit,unquote
+from html.parser import HTMLParser
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+D=json.loads((ROOT/'studio/catalog.json').read_text()); base_url=D['brand']['url']; product_ids={p['id'] for p in D['products']}
+paths=[x[0].text.removeprefix(base_url) for x in ET.parse(ROOT/'sitemap.xml').getroot()]
+assert len(paths)==15 and len(set(paths))==15
+def localfile(path):
+ p=ROOT/unquote(path).lstrip('/')
+ return p/'index.html' if p.is_dir() or path.endswith('/') else p
+class Links(HTMLParser):
+ def __init__(self):super().__init__();self.ids=set();self.href=[];self.titles=0
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if 'id' in a:assert a['id'] not in self.ids,a['id'];self.ids.add(a['id'])
+  if tag=='h1':self.titles+=1
+  for k in ('href','src'):
+   if k in a:self.href.append(a[k])
+for path in paths+['404.html']:
+ f=localfile('/'+path);p=Links();p.feed(f.read_text());assert p.titles==1,path
+ for raw in p.href:
+  u=urlsplit(raw)
+  if not u.scheme and not u.netloc:
+   if u.path:assert u.path.startswith('/') and localfile(u.path).is_file(),(path,raw)
+   if u.fragment:
+    dest=Links();dest.feed(localfile(u.path or '/'+path).read_text());assert u.fragment in dest.ids,(path,raw)
+ assert 'https://anycommand.io' not in f.read_text()
+class S(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(S,directory=str(ROOT)));threading.Thread(target=server.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{server.server_port}'
+shots=os.environ.get('STUDIO_SCREENSHOTS')
+if shots:Path(shots).mkdir(parents=True,exist_ok=True)
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
+ for width in [320,390,768,1440]:
+  context=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1);page=context.new_page();errors=[];external=[]
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else (external.append(r.request.url),r.abort()))
+  for path in paths+['404.html']:
+   resp=page.goto(origin+'/'+path);assert resp.status==200,(path,resp.status)
+   page.evaluate('document.fonts.ready');page.wait_for_function("Array.from(document.images).filter(i=>!i.closest('[hidden]')&&i.loading!=='lazy').every(i=>i.complete&&i.naturalWidth>0)")
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
+   assert page.locator('h1').count()==1,(width,path)
+   assert page.locator('link[rel=canonical]').get_attribute('href')==base_url+path
+   if shots and path in ('','work/novelforge/','apps/','about/','contact/') and width in (390,1440):
+    page.screenshot(path=str(Path(shots)/((path.strip('/').replace('/','-') or 'home')+'-'+str(width)+'.png')),full_page=True, animations='disabled')
+  page.goto(origin+'/')
+  assert page.get_by_role('heading',name='NovelForge',exact=True).first.is_visible()
+  page.get_by_role('button',name='Show Brief to Page').click()
+  assert page.locator('[data-slide="1"]').is_visible() and page.locator('[data-slide="0"]').is_hidden()
+  page.get_by_role('button',name='Next featured project').click();assert page.locator('[data-slide="2"]').is_visible()
+  page.get_by_role('button',name='Next featured project').click();assert page.locator('[data-slide="0"]').is_visible()
+  page.get_by_role('button',name='Previous featured project').click();assert page.locator('[data-slide="2"]').is_visible()
+  assert page.locator('#directory article').count()==8
+  if width<=620:
+   assert page.locator('.nav-links').is_hidden()
+   page.get_by_role('button',name='Toggle navigation').click();assert page.locator('.nav-links').is_visible()
+  page.locator('.nav-links').get_by_text('Games',exact=True).click()
+  assert page.url==origin+'/games/' and page.locator('#directory article').count()==1
+  page.locator('#talefm h3 a').click();assert page.url==origin+'/work/talefm/' and ('not yet publicly playable' in page.locator('main').inner_text().lower() or 'no public game build' in page.locator('main').inner_text().lower())
+  page.locator('#theme').click();assert page.locator('html').get_attribute('data-theme')=='light'
+  page.locator('.site-header .brand').click();page.wait_for_function("document.documentElement.dataset.theme==='light'")
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  assert not errors,errors
+  assert not external,external
+  context.close(); print(f'PASS {width}px: 15 pages, 404, images, carousel, navigation, persisted theme; no external calls or page errors',flush=True)
+ # No JavaScript: links remain visible and all cards crawlable
+ c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==8 and p.locator('.nav-links').is_visible();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps';c.close()
+ browser.close()
+server.shutdown()

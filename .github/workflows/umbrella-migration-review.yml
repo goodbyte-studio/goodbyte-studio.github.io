@@ -10,6 +10,14 @@ on:
       - llms.txt
       - 404.html
       - 'assets/**'
+      - 'studio/**'
+      - 'apps/**'
+      - 'games/**'
+      - 'services/**'
+      - 'about/**'
+      - 'contact/**'
+      - 'support/**'
+      - 'work/**'
       - 'goodbyte-studio-site/**'
       - 'talefm-site/**'
       - 'paper-fill-site/**'
@@ -28,7 +36,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.55.0
       - run: python -m playwright install --with-deps chromium
+      - run: python studio/build.py && git diff --exit-code
       - run: python tests/migration_static.py
       - run: python tests/migration_smoke.py
+      - run: python tests/studio_redesign_smoke.py
       - run: python tests/talefm_host_smoke.py
       - run: python tests/paperfill_host_smoke.py
