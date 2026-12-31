@@ -50,3 +50,15 @@ for f in sorted(ROOT.rglob('*.html')):
  assert not parser.missing,(str(f.relative_to(ROOT)),parser.missing)
 assert checked>=40 and images>=1
 print(f'PASS alt attributes on {images} images across {checked} HTML documents, including archive snapshots')
+
+# Fingerprinted shared bundles must contain exact current sources (token import inlined).
+import hashlib
+css_source=(ROOT/'assets/studio/site.css').read_text(encoding='utf-8')
+css=css_source.replace('@import url("/design-system/tokens.css");',(ROOT/'design-system/tokens.css').read_text(encoding='utf-8').rstrip(),1).encode('utf-8')
+js=(ROOT/'assets/studio/site.js').read_bytes()
+for extension,payload in [('css',css),('js',js)]:
+ path='assets/studio/site.'+hashlib.sha256(payload).hexdigest()[:16]+'.'+extension
+ assert (ROOT/path).read_bytes()==payload
+ assert '/'+path in (ROOT/'index.html').read_text()
+ assert (ROOT/'assets/studio'/('site.'+extension)).is_file()
+print('PASS exact fingerprinted CSS and JS bundles; prior paths retained')
