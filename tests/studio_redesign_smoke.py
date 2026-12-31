@@ -44,10 +44,12 @@ with sync_playwright() as pw:
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
    assert page.locator('h1').count()==1,(width,path)
    footer=page.locator('.site-footer')
-   assert footer.locator('.footer-group h2').all_text_contents()==['Studio','Explore','Help & trust'],(width,path)
+   assert footer.locator('.footer-group h2').all_text_contents()==['Studio & apps','Help & trust'],(width,path)
    assert footer.locator('.footer-links a').count()==10 and footer.locator('.footer-email').count()==1 and footer.locator('.play-profile-link').count()==1
    assert footer.locator('.footer-top').get_attribute('href')=='#top'
    assert footer.locator('.footer-cta').get_attribute('href')=='/contact/'
+   assert footer.locator('.footer-ornament').count()==1
+   assert 'All rights reserved.' in footer.locator('.footer-end').inner_text()
    assert footer.locator('.footer-stage').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(217, 247, 103)'
    assert footer.evaluate("""f=>[...f.querySelectorAll('.footer-links a,.footer-stage-action a,.footer-store a,.footer-top')].every(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>=44&&r.left>=0&&r.right<=innerWidth+1})"""),(width,path,'clipped or undersized footer link')
    assert page.locator('img:not([alt])').count()==0,(width,path,'missing image alt')
@@ -133,7 +135,7 @@ with sync_playwright() as pw:
    assert page.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(255, 255, 255)',route
    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--panel').trim()")=='#fff',route
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route,'light')
-   assert page.locator('.site-footer .footer-group h2').all_text_contents()==['Studio','Explore','Help & trust']
+   assert page.locator('.site-footer .footer-group h2').all_text_contents()==['Studio & apps','Help & trust']
    assert page.locator('.site-footer').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(255, 255, 255)'
    assert page.locator('h1').count()==1 and 'github' not in page.locator('body').inner_text().lower(),route
    assert page.locator('img:not([alt])').count()==0,(width,route,'missing image alt in light mode')
