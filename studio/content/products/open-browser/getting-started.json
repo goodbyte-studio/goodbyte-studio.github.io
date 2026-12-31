@@ -1,0 +1,12 @@
+{
+  "title":"Getting started with the Android preview.",
+  "description":"A practical guide to installing and trying Open Browser Test 2, including device and website compatibility.",
+  "sections":[
+    ["1. Check your device and release", "The published Test 2 preview lists Android 7.0 or newer. It uses Android System WebView; a compatible, current WebView installation and network access to the sites you visit are important. Emulator checks passed, but physical-device acceptance remains pending."],
+    ["2. Install the verified preview", "Use the APK and SHA-256 checksum on the Download page. This debug-signed preview installs separately and starts fresh; do not uninstall an earlier version to try it. Android may request permission to install from the source you opened."],
+    ["3. Try ordinary browsing first", "Open a public, non-sensitive website. Verify that loading, back navigation and bookmarks work as expected. Ordinary tabs can retain saved bookmarks, history and website state, subject to settings and a site’s own session rules."],
+    ["4. Switch page layouts", "Choose the desktop-style or mobile viewport when viewing a website. The setting changes the webpage presentation, not Android itself. It does not guarantee access to every site or override website policies, identity checks or sign-in requirements."],
+    ["5. Understand private tabs", "Private tabs avoid normal local browsing history and are excluded from restored regular sessions. Cookie and storage isolation depends on WebView support. A private tab is not an anonymity or network-privacy guarantee."],
+    ["6. If something does not load", "Check connectivity and WebView, try a neutral public site and note whether the problem occurs in both layouts. If reporting an issue, provide the app version, Android version, steps and expected behavior without passwords, cookies or confidential page contents."]
+  ]
+}

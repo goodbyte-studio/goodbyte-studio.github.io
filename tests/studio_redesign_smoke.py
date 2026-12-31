@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'studio/catalog.json').read_text()); base_url=D['brand']['url']; product_ids={p['id'] for p in D['products']}
 paths=[x[0].text.removeprefix(base_url) for x in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(paths)==26 and len(set(paths))==26
+assert len(paths)==29 and len(set(paths))==29
 def localfile(path):
  p=ROOT/unquote(path).lstrip('/')
  return p/'index.html' if p.is_dir() or path.endswith('/') else p
@@ -34,7 +34,7 @@ shots=os.environ.get('STUDIO_SCREENSHOTS')
 if shots:Path(shots).mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
- for width in [320,390,768,1440]:
+ for width in [320,390,768,1440,1920]:
   context=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1);page=context.new_page();errors=[];external=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else (external.append(r.request.url),r.abort()))
@@ -52,6 +52,11 @@ with sync_playwright() as pw:
     page.screenshot(path=str(Path(shots)/((path.strip('/').replace('/','-') or 'home')+'-'+str(width)+'.png')),full_page=True, animations='disabled')
   page.goto(origin+'/')
   assert page.locator('.studio-hero h1').count()==1
+  track=page.locator('.discipline-track');assert track.evaluate("e=>getComputedStyle(e).animationName")=='discipline-travel'
+  assert page.locator('.discipline-clone').get_attribute('aria-hidden')=='true'
+  pause=page.locator('.discipline-pause');pause.click();assert pause.get_attribute('aria-pressed')=='true' and track.evaluate("e=>getComputedStyle(e).animationPlayState")=='paused'
+  pause.click();assert pause.get_attribute('aria-pressed')=='false'
+  assert page.locator('.discipline-ribbon').evaluate("e=>getComputedStyle(e).transform")!='none'
   assert page.evaluate("document.querySelector('#studio-title').getBoundingClientRect().top < innerHeight/2"),(width,'hero pushed below viewport')
   assert page.evaluate("getComputedStyle(document.querySelector('.hero-geometry')).position==='absolute'"),(width,'unpositioned decorative geometry')
   assert page.evaluate("Array.from(document.querySelectorAll('.hero-geometry svg')).every(e=>getComputedStyle(e).position==='absolute' && e.getBoundingClientRect().width<=400)"),(width,'oversized decorative SVG')
@@ -82,7 +87,7 @@ with sync_playwright() as pw:
    route='/work/'+pid+'/'
    page.goto(origin+route)
    nav=page.locator('.product-nav')
-   assert nav.locator('a').count()==5 and nav.locator('a[aria-current=page]').inner_text()=='Overview'
+   assert nav.locator('a').count()==(7 if pid=='open-browser' else 5) and nav.locator('a[aria-current=page]').inner_text()=='Overview'
    assert page.locator('button.store-cta:disabled').count()==1
    nav.get_by_text('About',exact=True).click();assert page.url==origin+route+'about/'
    assert page.locator('.product-nav a[aria-current=page]').inner_text()=='About'
@@ -128,8 +133,9 @@ with sync_playwright() as pw:
 
   assert not errors,errors
   assert not external,external
-  context.close(); print(f'PASS {width}px: 26 indexable pages, 7 archived, 404, images, studio-first hero, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
+  context.close(); print(f'PASS {width}px: 29 indexable pages, 7 archived, 404, images, studio-first hero, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
  # No JavaScript: links remain visible and all cards crawlable
- c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==0 and p.locator('.nav-links').is_visible();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps' and p.locator('#directory article').count()==4;c.close()
+ c=browser.new_context(reduced_motion='reduce',viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('.discipline-track').evaluate("e=>getComputedStyle(e).animationName")=='none' and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').is_hidden();c.close()
+ c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==0 and p.locator('.nav-links').is_visible() and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').is_hidden();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps' and p.locator('#directory article').count()==4;c.close()
  browser.close()
 server.shutdown()

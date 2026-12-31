@@ -1,0 +1,12 @@
+{
+  "description": "Answers about the studio’s software, preview availability, downloads, privacy and support.",
+  "questions": [
+    {"question":"What does The Offbeat Studio make?","answer":"Independent Android and web software for practical everyday needs. The Apps directory describes each current product, its purpose and confirmed development or release status.","link":"/apps/","label":"View the apps"},
+    {"question":"What is the difference between an experimental preview and a stable release?","answer":"A preview is a development build for evaluation. It may contain limitations, require a separate installation or lack a production update channel. A stable release is not claimed unless its published status has been verified.","link":"/support/","label":"Preview guidance"},
+    {"question":"Are the apps available on Google Play?","answer":"The studio has a verified public developer profile. Individual products have no verified Google Play listing at present, and launch dates are not announced. The Apps pages distinguish store availability from preview downloads."},
+    {"question":"How do I know whether a download is genuine?","answer":"Use the product’s official download page and compare the listed version and SHA-256 checksum where provided. Install only a verified preview that you trust, and keep earlier installations if the preview is separate.","link":"/apps/","label":"Find the product"},
+    {"question":"Does every app work offline or handle data the same way?","answer":"No. Network requirements and data handling differ by product, platform and feature. Consult its own privacy and availability pages rather than assuming all software works locally or is fully offline.","link":"/privacy/","label":"Website privacy information"},
+    {"question":"How can I send feedback safely?","answer":"Include the product, version, device and steps needed to reproduce the issue. Do not send passwords, session cookies, confidential screenshots or private files. Use the studio contact channel; response times are not guaranteed.","link":"/contact/","label":"Contact the studio"},
+    {"question":"Can I suggest an app idea?","answer":"Yes. Send a description of the everyday problem you want to solve and what would make a useful tool. The studio cannot promise that every suggestion will become a product.","link":"/contact/","label":"Share an idea"}
+  ]
+}

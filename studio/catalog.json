@@ -22,7 +22,7 @@
       "icon": "/assets/studio/open-browser.png",
       "headline": "A desktop view in your pocket.",
       "short": "An experimental Android browser with desktop-oriented layouts, bookmarks and session management.",
-      "description": "An experimental Android browser for desktop-oriented web layouts, bookmarks and session management. Test 2 passed an Android emulator tab-persistence check and installs separately.",
+      "description": "Experimental Android browser preview for desktop website view and mobile page layouts, with bookmarks and ordinary tab-session management. Test 2 passed Android emulator tab-persistence checks; site compatibility and sign-in requirements still apply.",
       "tags": [
         "Android",
         "Browser",
@@ -51,7 +51,7 @@
       "symbol": "PA",
       "headline": "Make useful things move.",
       "short": "Give, request or lend useful items in your community. Public registration is not open.",
-      "description": "A community-sharing app for giving, requesting and lending useful items. Restricted web and Android alpha; public registration is not open.",
+      "description": "Restricted community sharing and lending alpha for giving, requesting and lending useful items. The web and Android development previews are restricted; public registration is not open.",
       "tags": [
         "Community",
         "Sharing"
@@ -79,7 +79,7 @@
       "icon": "/paper-fill-site/assets/icon.png",
       "headline": "Forms without the fuss.",
       "short": "A document-filling studio for detected fields, reusable details and filled PDF exports.",
-      "description": "A document-filling studio with Android and web prototypes for reviewing form fields and filled PDF exports; not a public production release.",
+      "description": "Document-filling studio in development: Android and web PDF form-filling prototypes for reviewing detected fields, reusable details and filled PDF exports. On-device OCR work remains part of the Android development scope; no public production release.",
       "tags": [
         "PDF",
         "Android"
@@ -107,7 +107,7 @@
       "symbol": "OA",
       "headline": "A little more help, on your terms.",
       "short": "An offline-first Android personal assistant, with optional online tools and explicit user controls.",
-      "description": "An offline-first Android personal assistant prototype with optional online capabilities and user-controlled automation; no public production release.",
+      "description": "Offline-first Android personal assistant in development, with local model options, optional online capabilities and user-controlled routines. No public production release is available.",
       "tags": [
         "Android",
         "Privacy"

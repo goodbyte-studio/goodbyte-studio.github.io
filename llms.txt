@@ -8,20 +8,23 @@ Independent Android and web software studio. Product statuses are explicitly lab
 - [About](https://theoffbeatstudio.in/about/)
 - [Contact](https://theoffbeatstudio.in/contact/)
 - [Support](https://theoffbeatstudio.in/support/)
+- [Studio FAQ](https://theoffbeatstudio.in/faq/)
 - [Privacy](https://theoffbeatstudio.in/privacy/)
 - [Official public Google Play developer profile](https://play.google.com/store/apps/dev?id=5277727431790623627) — individual app listings are not yet verified.
 
 ## Products
-- [Open Browser](https://theoffbeatstudio.in/work/open-browser/): Experimental · Test 2. An experimental Android browser for desktop-oriented web layouts, bookmarks and session management. Test 2 passed an Android emulator tab-persistence check and installs separately.
-- [PassAlong](https://theoffbeatstudio.in/work/passalong/): Restricted alpha. A community-sharing app for giving, requesting and lending useful items. Restricted web and Android alpha; public registration is not open.
-- [PaperFill](https://theoffbeatstudio.in/work/paperfill/): In development. A document-filling studio with Android and web prototypes for reviewing form fields and filled PDF exports; not a public production release.
-- [Offline Assistant](https://theoffbeatstudio.in/work/android-assistant/): In development. An offline-first Android personal assistant prototype with optional online capabilities and user-controlled automation; no public production release.
+- [Open Browser](https://theoffbeatstudio.in/work/open-browser/): Experimental · Test 2. Experimental Android browser preview for desktop website view and mobile page layouts, with bookmarks and ordinary tab-session management. Test 2 passed Android emulator tab-persistence checks; site compatibility and sign-in requirements still apply.
+- [PassAlong](https://theoffbeatstudio.in/work/passalong/): Restricted alpha. Restricted community sharing and lending alpha for giving, requesting and lending useful items. The web and Android development previews are restricted; public registration is not open.
+- [PaperFill](https://theoffbeatstudio.in/work/paperfill/): In development. Document-filling studio in development: Android and web PDF form-filling prototypes for reviewing detected fields, reusable details and filled PDF exports. On-device OCR work remains part of the Android development scope; no public production release.
+- [Offline Assistant](https://theoffbeatstudio.in/work/android-assistant/): In development. Offline-first Android personal assistant in development, with local model options, optional online capabilities and user-controlled routines. No public production release is available.
 
 ## Product resources
 - [Open Browser — About](https://theoffbeatstudio.in/work/open-browser/about/)
 - [Open Browser — Download](https://theoffbeatstudio.in/work/open-browser/download/)
 - [Open Browser — Privacy](https://theoffbeatstudio.in/work/open-browser/privacy/)
 - [Open Browser — Support](https://theoffbeatstudio.in/work/open-browser/support/)
+- [Open Browser — Getting started](https://theoffbeatstudio.in/work/open-browser/getting-started/)
+- [Open Browser — Release notes](https://theoffbeatstudio.in/work/open-browser/release-notes/)
 - [PassAlong — About](https://theoffbeatstudio.in/work/passalong/about/)
 - [PassAlong — Availability](https://theoffbeatstudio.in/work/passalong/availability/)
 - [PassAlong — Privacy](https://theoffbeatstudio.in/work/passalong/privacy/)

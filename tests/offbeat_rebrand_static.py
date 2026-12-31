@@ -8,7 +8,7 @@ assert brand['planned_url']=='https://theoffbeatstudio.in/'
 assert brand['name']=='The Offbeat Studio' and brand['developer_name']=='The Offbeat Studio'
 assert brand['contact_email']=='info@theoffbeatstudio.in' and brand['contact_active']
 locs=[n[0].text for n in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(locs)==26 and all(x.startswith(base) for x in locs)
+assert len(locs)==29 and all(x.startswith(base) for x in locs)
 for path in [x.removeprefix(base)+'index.html' for x in locs]+['404.html']:
  page=(ROOT/path).read_text()
  assert 'Goodbyte Studio' not in page,path
@@ -122,3 +122,14 @@ about=(ROOT/'about/index.html').read_text();assert 'Developer profile on Google 
 assert '/assets/studio/contact-map.svg' in (ROOT/'contact/index.html').read_text()
 assert 'https://play.google.com/store/apps/dev?id=5277727431790623627' in home
 print('PASS approved exact mark/header/social, legitimate developer profile, disabled app slots, studio-first nav and no former concept/service exposure')
+
+assert all(base+route in locs for route in ('faq/','work/open-browser/getting-started/','work/open-browser/release-notes/'))
+for route in ('faq/','work/open-browser/getting-started/','work/open-browser/release-notes/'):
+ page=(ROOT/route/'index.html').read_text()
+ assert 'https://github.com/' not in page and 'placeholder' not in page.lower()
+assert 'FAQPage' in (ROOT/'faq/index.html').read_text()
+assert 'Android 7.0' in (ROOT/'work/open-browser/getting-started/index.html').read_text()
+assert '1.0-preview.2' in (ROOT/'work/open-browser/release-notes/index.html').read_text()
+assert all((ROOT/'assets/studio/fonts'/v).is_file() for v in ('SpaceGrotesk.woff2','DMSans.woff2'))
+assert 'srcset="/assets/studio/brand-header-640.jpg' in home and 'loading="lazy"' in home
+print('PASS factual new documentation, FAQ structured data and responsive artwork/font resources')
