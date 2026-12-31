@@ -170,25 +170,5 @@
         ]
       ]
     }
-  ],
-  "concepts": [
-    {
-      "name": "Wallpaper collection",
-      "symbol": "◈",
-      "color": "#b8bd94",
-      "summary": "A curated collection of original wallpapers, with previews for different screen sizes."
-    },
-    {
-      "name": "Focus timer",
-      "symbol": "◷",
-      "color": "#9dbdcc",
-      "summary": "A quiet, compact timer for focused sessions and intentional breaks."
-    },
-    {
-      "name": "Image toolkit",
-      "symbol": "▧",
-      "color": "#d4ad88",
-      "summary": "A lightweight local utility for everyday image resizing and conversion."
-    }
   ]
 }

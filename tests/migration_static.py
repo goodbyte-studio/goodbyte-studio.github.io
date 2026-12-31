@@ -14,16 +14,19 @@ class Page(HTMLParser):
   if tag=='link' and a.get('rel')=='canonical':self.canon.append(a['href'])
 s=(ROOT/'index.html').read_text();p=Page();p.feed(s)
 assert len(p.ids)==len(set(p.ids))
-assert set(p.cards)=={'open-browser','paperfill','passalong','android-assistant'}
-assert len(p.cards)==4
+assert not p.cards
+assert all(name not in s for name in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
 for href in p.hrefs:
  assert not any(x in href.lower() for x in ('magic-apply','gswitch','local-video-studio','manim','ctv_payables','offline-assistant'))
  if href.startswith('#') and href!='#': assert href[1:] in p.ids,href
  if href.startswith('assets/'): assert (ROOT/href).is_file()
 assert p.canon==[CANONICAL]
+s=(ROOT/'apps/index.html').read_text();p=Page();p.feed(s)
+assert set(p.cards)=={'open-browser','paperfill','passalong','android-assistant'} and len(p.cards)==4
+assert p.canon==[CANONICAL+'apps/']
 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S).group(1))
 assert len(data['@graph'][2]['itemListElement'])==4
-assert all(i['item']['url'].split('#')[1] in p.cards for i in data['@graph'][2]['itemListElement'])
+assert all(i['item']['url']==CANONICAL+'work/'+i['item']['url'].rstrip('/').rsplit('/',1)[-1]+'/' and i['item']['url'].rstrip('/').rsplit('/',1)[-1] in p.cards for i in data['@graph'][2]['itemListElement'])
 assert 'Magic-Apply-Jobs' not in (ROOT/'robots.txt').read_text()
 assert 'Open-Browser/sitemap.xml' in (ROOT/'robots.txt').read_text()
 assert 'NovelForge/sitemap.xml' not in (ROOT/'robots.txt').read_text()

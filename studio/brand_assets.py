@@ -26,7 +26,7 @@ def mark(size=512,fg='#151515',bg=IVORY):
     result=Image.new('RGB',(n,n),bg);result.paste(fg,(0,0),Image.fromarray(alpha))
     return result.resize((size,size),Image.Resampling.LANCZOS)
 def main():
-    icon=mark(512);icon.resize((256,256),Image.Resampling.LANCZOS).save(ASSETS/'brand-mark.png',optimize=True)
+    icon=mark(512,ACID,INK);icon.save(ASSETS/'brand-mark.png',optimize=True)
     card=Image.new('RGB',(1200,630),INK);d=ImageDraw.Draw(card)
     card.paste(mark(470,ACID,INK),(655,81))
     d.text((76,161),'The Offbeat',font=font(91,700),fill=PAPER,anchor='lt')

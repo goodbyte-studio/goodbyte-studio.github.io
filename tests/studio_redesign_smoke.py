@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'studio/catalog.json').read_text()); base_url=D['brand']['url']; product_ids={p['id'] for p in D['products']}
 paths=[x[0].text.removeprefix(base_url) for x in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(paths)==28 and len(set(paths))==28
+assert len(paths)==26 and len(set(paths))==26
 def localfile(path):
  p=ROOT/unquote(path).lstrip('/')
  return p/'index.html' if p.is_dir() or path.endswith('/') else p
@@ -48,21 +48,27 @@ with sync_playwright() as pw:
    if shots and path in ('','work/open-browser/','apps/','about/','contact/') and width in (390,1440):
     page.screenshot(path=str(Path(shots)/((path.strip('/').replace('/','-') or 'home')+'-'+str(width)+'.png')),full_page=True, animations='disabled')
   page.goto(origin+'/')
-  assert page.get_by_role('heading',name='Open Browser',exact=True).first.is_visible()
-  page.get_by_role('button',name='Show PassAlong').click()
-  assert page.locator('[data-slide="1"]').is_visible() and page.locator('[data-slide="0"]').is_hidden()
-  page.get_by_role('button',name='Next featured project').click();assert page.locator('[data-slide="2"]').is_visible()
-  page.get_by_role('button',name='Next featured project').click();assert page.locator('[data-slide="3"]').is_visible()
-  page.get_by_role('button',name='Next featured project').click();assert page.locator('[data-slide="0"]').is_visible()
-  page.get_by_role('button',name='Previous featured project').click();assert page.locator('[data-slide="3"]').is_visible()
-  assert page.locator('#directory article').count()==4
+  assert page.locator('.studio-hero h1').count()==1
+  assert page.locator('.studio-hero [data-slide],#feature-controls').count()==0
+  assert page.locator('.studio-hero a[href^="/work/"]').count()==0
+  assert page.locator('#directory article').count()==0 and page.locator('.principle').count()==4
+  assert all(x not in page.locator('body').inner_text() for x in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
+  assert page.locator('.site-header .brand img').get_attribute('src')=='/assets/brand-mark-dark.svg'
   if width<=820:
    assert page.locator('.nav-links').is_hidden()
    page.get_by_role('button',name='Toggle navigation').click();assert page.locator('.nav-links').is_visible()
-  page.locator('.nav-links').get_by_text('Upcoming',exact=True).click()
-  assert page.url==origin+'/upcoming/' and page.locator('.concept-card').count()==3
-  assert page.locator('.concept-card a').count()==0
-  for legacy in ['games/','work/talefm/','work/novelforge/','work/brief-to-page/','work/adtivio/']:
+  assert page.locator('.nav-links a').evaluate_all('(els)=>els.map(e=>e.textContent)')==['Apps','About','Contact']
+  page.locator('.nav-links').get_by_text('Apps',exact=True).click()
+  assert page.url==origin+'/apps/' and page.locator('#directory article').count()==4
+  assert page.locator('#directory .store-chip').count()==4 and page.locator('#directory article a').count()==4
+  assert page.evaluate("new Set(Array.from(document.querySelectorAll('#directory .card-head .app-icon')).map(i=>i.getBoundingClientRect().width+'x'+i.getBoundingClientRect().height)).size===1")
+  page.locator('#search').fill('paperfill');assert page.locator('#directory article:visible').count()==1
+  page.locator('#search').fill('no-match');assert page.locator('#empty').is_visible()
+  page.locator('#reset').click();assert page.locator('#directory article:visible').count()==4
+  page.goto(origin+'/about/');assert page.locator('.studio-play-card img').get_attribute('src')=='/assets/studio/brand-header.jpg'
+  assert page.locator('.studio-play-card a[href="https://play.google.com/store/apps/dev?id=5277727431790623627"]').count()==1
+  page.goto(origin+'/contact/');assert page.locator('.contact-map img').get_attribute('src')=='/assets/studio/contact-map.svg'
+  for legacy in ['games/','upcoming/','services/','work/talefm/','work/novelforge/','work/brief-to-page/','work/adtivio/']:
    page.goto(origin+'/'+legacy);assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,follow' and page.locator('h1').count()==1
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,legacy)
   for pid in product_ids:
@@ -70,11 +76,13 @@ with sync_playwright() as pw:
    page.goto(origin+route)
    nav=page.locator('.product-nav')
    assert nav.locator('a').count()==5 and nav.locator('a[aria-current=page]').inner_text()=='Overview'
+   assert page.locator('button.store-cta:disabled').count()==1
    nav.get_by_text('About',exact=True).click();assert page.url==origin+route+'about/'
    assert page.locator('.product-nav a[aria-current=page]').inner_text()=='About'
    label='Download' if pid=='open-browser' else 'Availability'
    page.locator('.product-nav').get_by_text(label,exact=True).click()
    assert page.url==origin+route+label.lower()+'/'
+   assert page.locator('button.store-cta:disabled').count()==1
    if pid=='open-browser':
     assert page.locator('a[href$="/open-browser-test2.apk"]').count()==1
     assert page.locator('.release-hash').inner_text()=='f5caecb96dbc45fba2d481b723d1659a6cfba1d808358b2c2101d06c9f4155db'
@@ -92,14 +100,16 @@ with sync_playwright() as pw:
    resp=page.goto(origin+'/'+route);assert resp.status==200,(route,resp.status)
    page.evaluate('document.fonts.ready')
    assert page.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(255, 255, 255)',route
+   assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--panel').trim()")=='#fff',route
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route,'light')
    assert page.locator('h1').count()==1 and 'github' not in page.locator('body').inner_text().lower(),route
-   if shots and route in ('','work/open-browser/','work/open-browser/download/','contact/') and width in (390,1440):
+   if shots and route in ('','apps/','work/open-browser/','work/open-browser/download/','contact/') and width in (390,1440):
     page.screenshot(path=str(Path(shots)/((route.strip('/').replace('/','-') or 'home')+'-light-'+str(width)+'.png')),full_page=True,animations='disabled')
   page.goto(origin+'/')
-  assert page.locator('#directory article').count()==4
-  assert page.locator('#directory article a').count()==4
-  page.get_by_role('button',name='Show PassAlong').click();assert page.locator('[data-slide="1"]').is_visible()
+  assert page.locator('#directory article').count()==0 and page.locator('.principle').count()==4
+  assert all(x not in page.locator('body').inner_text() for x in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
+  assert page.locator('.studio-hero [data-slide],#feature-controls').count()==0
+  page.goto(origin+'/apps/')
   page.locator('#search').fill('paperfill');assert page.locator('#directory article:visible').count()==1
   page.locator('#search').fill('no-match');assert page.locator('#empty').is_visible()
   page.locator('#reset').click();assert page.locator('#directory article:visible').count()==4
@@ -110,8 +120,8 @@ with sync_playwright() as pw:
 
   assert not errors,errors
   assert not external,external
-  context.close(); print(f'PASS {width}px: 28 indexable pages, 5 archived, 404, images, carousel, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
+  context.close(); print(f'PASS {width}px: 26 indexable pages, 7 archived, 404, images, studio-first hero, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
  # No JavaScript: links remain visible and all cards crawlable
- c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==4 and p.locator('.nav-links').is_visible();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps';c.close()
+ c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==0 and p.locator('.nav-links').is_visible();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps' and p.locator('#directory article').count()==4;c.close()
  browser.close()
 server.shutdown()

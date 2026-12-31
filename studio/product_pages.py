@@ -1,5 +1,6 @@
 """Generate consistent studio-owned product sections from factual preview data."""
 from html import escape
+from play_store import store_availability
 H=lambda s:escape(str(s),quote=True)
 OPEN='open-browser'
 from pathlib import Path
@@ -43,7 +44,7 @@ def render_resources(p,wrap,title_section,write,studio_name):
   description='The current verified development status of '+p['name']+'. No unannounced downloads or public registration.'
   body=article(c['availability'])
   aside='<div><p class="meta">Public release</p><p>Not announced</p></div>'
- write(path,wrap(resource_layout(p,path,title,description,body,aside,title_section),path,('Download ' if open_browser else 'Availability of ')+p['name']+' | '+studio_name,description))
+ write(path,wrap(resource_layout(p,path,title,description,body,aside,title_section)+store_availability(p),path,('Download ' if open_browser else 'Availability of ')+p['name']+' | '+studio_name,description))
  for suffix,title,description,items in [('privacy/','Privacy information.','Known privacy scope and boundaries of the documented '+p['name']+' preview.',c['privacy']),('support/','Help and frequently asked questions.','Current product guidance and limitations for '+p['name']+'.',c['support'])]:
   path=root+suffix;body=article(items)
   if suffix=='support/':

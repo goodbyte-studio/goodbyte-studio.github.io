@@ -1,15 +1,15 @@
 # The Offbeat Studio
 
-Independent studio portfolio. Product statuses are explicitly labeled.
+Independent Android and web software studio. Product statuses are explicitly labeled.
 
 ## Studio
+- [Homepage](https://theoffbeatstudio.in/)
 - [Apps](https://theoffbeatstudio.in/apps/)
-- [Upcoming](https://theoffbeatstudio.in/upcoming/)
 - [About](https://theoffbeatstudio.in/about/)
-- [Services](https://theoffbeatstudio.in/services/)
 - [Contact](https://theoffbeatstudio.in/contact/)
 - [Support](https://theoffbeatstudio.in/support/)
 - [Privacy](https://theoffbeatstudio.in/privacy/)
+- [Official public Google Play developer profile](https://play.google.com/store/apps/dev?id=5277727431790623627) — individual app listings are not yet verified.
 
 ## Products
 - [Open Browser](https://theoffbeatstudio.in/work/open-browser/): Experimental · Test 2. An experimental Android browser for desktop-oriented web layouts, bookmarks and session management. Test 2 passed an Android emulator tab-persistence check and installs separately.
