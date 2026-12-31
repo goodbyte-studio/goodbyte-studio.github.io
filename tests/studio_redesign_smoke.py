@@ -49,6 +49,9 @@ with sync_playwright() as pw:
    assert footer.locator('.footer-top').get_attribute('href')=='#top'
    assert footer.locator('.footer-cta').get_attribute('href')=='/contact/'
    assert footer.locator('.footer-ornament').count()==1
+   assert footer.locator('.footer-group ul').evaluate_all("els=>els.every(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length===1)")
+   assert footer.locator('.footer-end p').evaluate("e=>Math.abs((e.getBoundingClientRect().left+e.getBoundingClientRect().right)/2-innerWidth/2)<=2")
+   assert footer.evaluate("e=>getComputedStyle(e).backgroundImage!=='none'")
    assert 'All rights reserved.' in footer.locator('.footer-end').inner_text()
    assert footer.locator('.footer-stage').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(217, 247, 103)'
    assert footer.evaluate("""f=>[...f.querySelectorAll('.footer-links a,.footer-stage-action a,.footer-store a,.footer-top')].every(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>=44&&r.left>=0&&r.right<=innerWidth+1})"""),(width,path,'clipped or undersized footer link')
