@@ -1,7 +1,9 @@
 """Generate static studio pages, leaving all independent product routes untouched."""
 from pathlib import Path
 from html import escape as esc
-import json
+import json, sys
+sys.dont_write_bytecode=True
+from product_pages import product_nav, product_highlights, resource_paths, render_resources, sections as product_sections, APK
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'studio/catalog.json').read_text())
 B=D['brand']; P=D['products']; by={p['id']:p for p in P}; BASE=B['url']; NAME=B['name']; DEVELOPER=B['developer_name']; EMAIL=B['contact_email']; CONTACT_ACTIVE=B['contact_active']
@@ -28,7 +30,7 @@ def icon(p):
  content=f'<img src="{H(p["icon"])}" alt="" width="64" height="64">' if p.get('icon') else H(p['symbol'])
  return f'<span class="app-icon" style="--pc:{p["color"]}" aria-hidden="true">{content}</span>'
 def link(label,url,cl=''):
- return f'<a class="{cl}" href="{H(url)}">{H(label)} <span aria-hidden="true">↗︎</span></a>'
+ return f'<a class="{cl}" href="{H(url)}">{H(label)} <span aria-hidden="true">{"→" if url.startswith("/") else "↗︎"}</span></a>'
 def detail(p):return '/work/'+p['id']+'/'
 def visual(p):
  if p.get('shots'):
@@ -76,14 +78,19 @@ for kind,label,url in GROUPS:
 for p in P:
  path=detail(p);label={'app':'Apps','game':'Games','service':'Services'}[p['kind']];parent='/'+label.lower()+'/'
  body=f'<section class="detail-hero" style="--pc:{p["color"]}"><div class="wrap"><div class="breadcrumb"><a href="/">Studio</a><span aria-hidden="true">/</span><a href="{parent}">{label}</a><span aria-hidden="true">/</span><span>{H(p["name"])}</span></div><div class="detail-head"><div>{icon(p)}<p class="meta">{H(p["status"])} · {H(p["platform"])}</p><h1>{H(p["name"])}</h1><p class="claim">{H(p["headline"])}</p><p class="lead">{H(p["short"])}</p><p class="meta">Made by {H(DEVELOPER)}</p><div class="actions">'+''.join(link(a,b,'button primary' if i==0 else 'button') for i,(a,b) in enumerate(p['links']))+'</div></div>'+visual(p)+'</div></div></section>'
+ body+=product_nav(p,path)+product_highlights(p)
  body+='<section class="wrap section detail-content"><div class="article-body">'+''.join(f'<h2>{H(h)}</h2><p>{H(t)}</p>' for h,t in p['details'])+f'</div><aside class="factbox" aria-label="Project information"><div><p class="meta">Status</p><p>{H(p["status"])}</p></div><div><p class="meta">Platform</p><p>{H(p["platform"])}</p></div><div><p class="meta">Category</p><p>{H(", ".join(p["tags"]))}</p></div></aside></section>'
  if p.get('shots'):
   body+='<section class="section"><div class="wrap"><div class="section-head"><h2>Inside the product.</h2><p>Actual screenshots from the official product website or tested development preview.</p></div><div class="gallery">'+''.join(f'<figure><img loading="lazy" src="{H(s["src"])}" alt="{H(s["alt"])}"><figcaption>{H(s["alt"])}</figcaption></figure>' for s in p['shots'])+'</div></div></section>'
- body+=f'<section class="wrap section"><a class="button" href="{parent}">← Back to {label.lower()}</a> <a class="text-link" href="{path}about/">About {H(p["name"])} →</a> <a class="text-link" href="/support/">Support →</a></section>'
- write(path,wrap(body,path,p['name']+' | '+NAME,p['description']))
+ body+=f'<section class="wrap section"><a class="button" href="{parent}">← Back to {label.lower()}</a> <a class="text-link" href="{path}about/">About {H(p["name"])} →</a> <a class="text-link" href="{path}support/">Product support →</a></section>'
+ if p['id']=='open-browser':
+  app={'@type':'SoftwareApplication','name':p['name'],'applicationCategory':'BrowserApplication','operatingSystem':'Android','softwareVersion':'1.0-preview.2','url':BASE+path.lstrip('/'),'downloadUrl':APK,'publisher':{'@id':BASE+'#studio'},'description':p['description']}
+  write(path,wrap(body,path,p['name']+' | '+NAME,p['description'],[ORG,WEBSITE,{'@type':'WebPage','name':p['name'],'url':BASE+path.lstrip('/')},app]))
+ else: write(path,wrap(body,path,p['name']+' | '+NAME,p['description']))
  aboutpath=path+'about/'
- aboutbody=title_section('Product / About',p['name']+' — About',p['description'])+'<section class="wrap section detail-content"><div class="article-body">'+''.join(f'<h2>{H(h)}</h2><p>{H(t)}</p>' for h,t in p['about'])+f'</div><aside class="factbox"><div><p class="meta">Developed by</p><p>{H(DEVELOPER)}</p></div><div><p class="meta">Status</p><p>{H(p['status'])}</p></div><div><a class="text-link" href="{path}">Product overview →</a></div><div><a class="text-link" href="/privacy/">Studio website privacy →</a></div></aside></section>'
+ aboutbody=title_section('Product / About',p['name']+' — About',p['description'])+product_nav(p,aboutpath)+'<section class="wrap section detail-content"><div class="article-body">'+''.join(f'<h2>{H(h)}</h2><p>{H(t)}</p>' for h,t in p['about'])+f'</div><aside class="factbox"><div><p class="meta">Developed by</p><p>{H(DEVELOPER)}</p></div><div><p class="meta">Status</p><p>{H(p['status'])}</p></div><div><a class="text-link" href="{path}">Product overview →</a></div><div><a class="text-link" href="/privacy/">Studio website privacy →</a></div></aside></section>'
  write(aboutpath,wrap(aboutbody,aboutpath,'About '+p['name']+' | '+NAME,'Learn who '+p['name']+' is designed for, what is tested or planned, its privacy boundaries, and current availability.'))
+ render_resources(p,wrap,title_section,write,NAME)
 write('/upcoming/',wrap(title_section('Exploring ideas','Upcoming concepts.','These are early concepts, not announced releases. There are no download links, scheduled launch dates or active product repositories for these ideas.')+'<section class="wrap section">'+concepts()+'</section>','/upcoming/','Upcoming concepts | '+NAME,'Early wallpaper, focus timer and lightweight image toolkit concepts from the studio. No launches announced.'))
 # These direct deep links remain available, but are excluded from the directory, index and discovery metadata.
 for archived in D['legacy_profiles']:
@@ -109,9 +116,9 @@ write('/contact/',wrap(contact,'/contact/','Contact | '+NAME,'Studio contact cha
 support=title_section('Help and guidance','Support.','Find the appropriate product information, understand preview status and prepare safe, useful feedback.')+'''<section class="wrap section detail-content"><div class="article-body"><h2>Find the right product and build.</h2><p>Open the product page from our Apps directory. Check the published status, platform and installation link, if present. Not every development project has a public build.</p><h2>Understand preview limitations.</h2><p>Experimental builds may behave differently from a future stable app. Avoid depending on them for critical work before verifying device and file compatibility. Where available, follow the product’s own release notes and installation instructions.</p><h2>Prepare a useful issue report.</h2><p>Write down the device, app version, expected behavior and reproducible steps. Redact passwords, personal documents, account cookies and private content before sharing a screenshot or log with a support channel.</p><h2>Contact and availability.</h2><p>The studio's general email is still being configured. The Contact page displays its status; no support ticket form, response-time guarantee or public registration is provided here.</p><h2>Payments and donations.</h2><p>This website does not accept payments or donations. Individual product business models may be reviewed separately after release readiness.</p><div class="actions"><a class="button primary" href="/apps/">Explore apps →</a><a class="button" href="/contact/">Contact status →</a></div></div><aside class="factbox"><p class="meta">Support scope</p><p>Product information and preview guidance</p><a class="text-link" href="/privacy/">Website privacy →</a></aside></section>'''
 write('/support/',wrap(support,'/support/','Support | '+NAME,'Product preview guidance, safe feedback, installation information and contact availability.'))
 write('/404.html',wrap(title_section('404','Page not found.','This address may have moved or may no longer be available.')+'<section class="wrap section not-found"><a href="/" class="button primary">Return to the studio →</a></section>','/404.html','Page not found | '+NAME,'This page is unavailable. Return to the official studio portfolio.',robots='noindex,follow'))
-paths=['/']+[url for _,url in NAV]+['/support/','/privacy/']+[detail(p) for p in P]+[detail(p)+'about/' for p in P]
+paths=['/']+[url for _,url in NAV]+['/support/','/privacy/']+[detail(p) for p in P]+[detail(p)+'about/' for p in P]+[path for p in P for path in resource_paths(p)]
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{H(BASE+path.lstrip("/"))}</loc></url>\n' for path in paths)+'</urlset>\n')
-(ROOT/'llms.txt').write_text('# '+NAME+'\n\nIndependent studio portfolio. Product statuses are explicitly labeled.\n\n## Studio\n'+''.join(f'- [{label}]({BASE+url.lstrip("/")})\n' for label,url in NAV)+'- [Support]('+BASE+'support/)\n- [Privacy]('+BASE+'privacy/)\n\n## Products\n'+''.join(f'- [{p["name"]}]({BASE+detail(p).lstrip("/")}): {p["status"]}. {p["description"]}\n'+''.join(f'  - [{a}]({b})\n' for a,b in p['links']) for p in P)+'\nNo search placement or release date is guaranteed.\n')
+(ROOT/'llms.txt').write_text('# '+NAME+'\n\nIndependent studio portfolio. Product statuses are explicitly labeled.\n\n## Studio\n'+''.join(f'- [{label}]({BASE+url.lstrip("/")})\n' for label,url in NAV)+'- [Support]('+BASE+'support/)\n- [Privacy]('+BASE+'privacy/)\n\n## Products\n'+''.join(f'- [{p["name"]}]({BASE+detail(p).lstrip("/")}): {p["status"]}. {p["description"]}\n' for p in P)+'\n## Product resources\n'+''.join(f'- [{p["name"]} — {label}]({BASE+detail(p).lstrip("/")+suffix})\n' for p in P for label,suffix in product_sections(p)[1:])+'\nNo search placement or release date is guaranteed.\n')
 # The legacy root alias redirects locally to preserve query and hash; canonical URL follows the studio.
 legacy=ROOT/'goodbyte-studio-site'
 legacy_index=legacy/'index.html'

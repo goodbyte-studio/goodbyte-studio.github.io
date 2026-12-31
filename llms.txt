@@ -13,11 +13,26 @@ Independent studio portfolio. Product statuses are explicitly labeled.
 
 ## Products
 - [Open Browser](https://goodbyte-studio.github.io/work/open-browser/): Experimental · Test 2. An experimental Android browser for desktop-oriented web layouts, bookmarks and session management. Test 2 passed an Android emulator tab-persistence check and installs separately.
-  - [Website](https://goodbyte-studio.github.io/Open-Browser/)
-  - [Test 2 downloads](https://github.com/goodbyte-studio/Open-Browser/releases/tag/v1.0-preview.2)
 - [PassAlong](https://goodbyte-studio.github.io/work/passalong/): Restricted alpha. A community-sharing app for giving, requesting and lending useful items. Restricted web and Android alpha; public registration is not open.
 - [PaperFill](https://goodbyte-studio.github.io/work/paperfill/): In development. A document-filling studio with Android and web prototypes for reviewing form fields and filled PDF exports; not a public production release.
-  - [Website preview](https://goodbyte-studio.github.io/paper-fill-site/)
 - [Offline Assistant](https://goodbyte-studio.github.io/work/android-assistant/): In development. An offline-first Android personal assistant prototype with optional online capabilities and user-controlled automation; no public production release.
+
+## Product resources
+- [Open Browser — About](https://goodbyte-studio.github.io/work/open-browser/about/)
+- [Open Browser — Download](https://goodbyte-studio.github.io/work/open-browser/download/)
+- [Open Browser — Privacy](https://goodbyte-studio.github.io/work/open-browser/privacy/)
+- [Open Browser — Support](https://goodbyte-studio.github.io/work/open-browser/support/)
+- [PassAlong — About](https://goodbyte-studio.github.io/work/passalong/about/)
+- [PassAlong — Availability](https://goodbyte-studio.github.io/work/passalong/availability/)
+- [PassAlong — Privacy](https://goodbyte-studio.github.io/work/passalong/privacy/)
+- [PassAlong — Support](https://goodbyte-studio.github.io/work/passalong/support/)
+- [PaperFill — About](https://goodbyte-studio.github.io/work/paperfill/about/)
+- [PaperFill — Availability](https://goodbyte-studio.github.io/work/paperfill/availability/)
+- [PaperFill — Privacy](https://goodbyte-studio.github.io/work/paperfill/privacy/)
+- [PaperFill — Support](https://goodbyte-studio.github.io/work/paperfill/support/)
+- [Offline Assistant — About](https://goodbyte-studio.github.io/work/android-assistant/about/)
+- [Offline Assistant — Availability](https://goodbyte-studio.github.io/work/android-assistant/availability/)
+- [Offline Assistant — Privacy](https://goodbyte-studio.github.io/work/android-assistant/privacy/)
+- [Offline Assistant — Support](https://goodbyte-studio.github.io/work/android-assistant/support/)
 
 No search placement or release date is guaranteed.

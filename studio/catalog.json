@@ -48,12 +48,12 @@
       ],
       "links": [
         [
-          "Website",
-          "https://goodbyte-studio.github.io/Open-Browser/"
+          "Download preview",
+          "/work/open-browser/download/"
         ],
         [
-          "Test 2 downloads",
-          "https://github.com/goodbyte-studio/Open-Browser/releases/tag/v1.0-preview.2"
+          "Privacy",
+          "/work/open-browser/privacy/"
         ]
       ],
       "about": [
@@ -63,7 +63,7 @@
         ],
         [
           "How to try the preview safely",
-          "The website and Test 2 release page are available. Test 2 is experimental and installs separately. Check compatibility on your own device before relying on it for important browsing. No Google Play production release is announced."
+          "Open Browser Test 2 is available from the studio Download page. It is a debug-signed development preview and installs separately. Check compatibility before relying on it for important browsing. No Google Play production release is announced."
         ],
         [
           "What it does not promise",
@@ -102,7 +102,16 @@
           "A restricted alpha exists; public registration and public listings are not open. No private home address is required in the intended public listing design."
         ]
       ],
-      "links": [],
+      "links": [
+        [
+          "Availability",
+          "/work/passalong/availability/"
+        ],
+        [
+          "Privacy",
+          "/work/passalong/privacy/"
+        ]
+      ],
       "about": [
         [
           "Who it is for",
@@ -155,8 +164,12 @@
       ],
       "links": [
         [
-          "Website preview",
-          "https://goodbyte-studio.github.io/paper-fill-site/"
+          "Availability",
+          "/work/paperfill/availability/"
+        ],
+        [
+          "Privacy",
+          "/work/paperfill/privacy/"
         ]
       ],
       "about": [
@@ -209,7 +222,16 @@
           "Local-first assistance and explicit permission controls are design goals. No claim of unrestricted device access or background call handling is made."
         ]
       ],
-      "links": [],
+      "links": [
+        [
+          "Availability",
+          "/work/android-assistant/availability/"
+        ],
+        [
+          "Privacy",
+          "/work/android-assistant/privacy/"
+        ]
+      ],
       "about": [
         [
           "Who it is for",

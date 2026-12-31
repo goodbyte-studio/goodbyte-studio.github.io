@@ -8,7 +8,7 @@ assert brand['planned_url']=='https://theoffbeatstudio.in/'
 assert brand['name']=='The Offbeat Studio' and brand['developer_name']=='The Offbeat Studio'
 assert brand['contact_email']=='info@theoffbeatstudio.in' and not brand['contact_active']
 locs=[n[0].text for n in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(locs)==16 and all(x.startswith(base) for x in locs)
+assert len(locs)==28 and all(x.startswith(base) for x in locs)
 for path in [x.removeprefix(base)+'index.html' for x in locs]+['404.html']:
  page=(ROOT/path).read_text()
  assert 'Goodbyte Studio' not in page,path
@@ -34,6 +34,20 @@ for path in ['games/','work/novelforge/','work/brief-to-page/','work/talefm/','w
 for p in catalog['products']:
  page=(ROOT/'work'/p['id']/'index.html').read_text()
  assert 'Made by The Offbeat Studio' in page
+for p in catalog['products']:
+ slug='work/'+p['id']+'/'
+ section='download/' if p['id']=='open-browser' else 'availability/'
+ for suffix in ('','about/',section,'privacy/','support/'):
+  page=(ROOT/slug/suffix/'index.html').read_text()
+  assert base+slug+suffix in locs
+  assert 'class="wrap product-nav"' in page
+  assert 'aria-current="page"' in page
+  assert 'The Offbeat Studio' in page
+  if p['id']!='open-browser': assert '.apk"' not in page and '/releases/download/' not in page
+download=(ROOT/'work/open-browser/download/index.html').read_text()
+assert 'https://github.com/goodbyte-studio/Open-Browser/releases/download/v1.0-preview.2/open-browser-test2.apk' in download
+assert 'f5caecb96dbc45fba2d481b723d1659a6cfba1d808358b2c2101d06c9f4155db' in download
+assert 'open-browser-source.zip' not in download
 assert 'Upcoming concepts' in (ROOT/'index.html').read_text()
 assert all(base+name in locs for name in ('services/','privacy/','support/'))
 for p in catalog['products']:
