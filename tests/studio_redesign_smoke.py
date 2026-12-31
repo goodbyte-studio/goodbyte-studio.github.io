@@ -46,10 +46,15 @@ with sync_playwright() as pw:
    assert page.locator('img:not([alt])').count()==0,(width,path,'missing image alt')
    assert 'github' not in page.locator('body').inner_text().lower(),(width,path,'visible hosting/source text')
    assert page.locator('link[rel=canonical]').get_attribute('href')==base_url+path
+   assert page.locator('link[rel=stylesheet][href^="/assets/studio/site."][href$=".css"]').count()==1,(width,path,'unversioned CSS')
+   assert page.locator('script[src^="/assets/studio/site."][src$=".js"]').count()==1,(width,path,'unversioned JS')
    if shots and path in ('','work/open-browser/','apps/','about/','contact/') and width in (390,1440):
     page.screenshot(path=str(Path(shots)/((path.strip('/').replace('/','-') or 'home')+'-'+str(width)+'.png')),full_page=True, animations='disabled')
   page.goto(origin+'/')
   assert page.locator('.studio-hero h1').count()==1
+  assert page.evaluate("document.querySelector('#studio-title').getBoundingClientRect().top < innerHeight/2"),(width,'hero pushed below viewport')
+  assert page.evaluate("getComputedStyle(document.querySelector('.hero-geometry')).position==='absolute'"),(width,'unpositioned decorative geometry')
+  assert page.evaluate("Array.from(document.querySelectorAll('.hero-geometry svg')).every(e=>getComputedStyle(e).position==='absolute' && e.getBoundingClientRect().width<=400)"),(width,'oversized decorative SVG')
   assert page.locator('.studio-hero [data-slide],#feature-controls').count()==0
   assert page.locator('.studio-hero a[href^="/work/"]').count()==0
   assert page.locator('#directory article').count()==0 and page.locator('.principle').count()==4
