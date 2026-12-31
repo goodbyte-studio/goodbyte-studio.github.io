@@ -28,3 +28,6 @@ The latest submitted HTML is a visual reference only. Its monumental two-line up
 
 ## Shared architecture and documentation refresh
 The larger approved logo, theme-tinted navigation/eyebrow and subtle bounded wireframe pattern now extend to every page header, with fine-pointer hover response only. The discipline strip and its single-line text share a subtle angle and the track moves seamlessly; keyboard and reduced-motion access remain available. Studio FAQ, Open Browser Getting Started and verified Release Notes have editable, sitemap-listed source files. WOFF2 fonts and responsive artwork derivatives preserve the original master files and reduce initial transfer size without changing the approved identity.
+
+## Consolidated resource pages
+The latest site includes the Philosophy & How We Build, What’s New, Choose an App, and Security & Transparency resources, not duplicated product feature lists or unverified promises. The Help Centre connects to genuine product guidance. The entire slim ticker toggles motion on pointer or keyboard without a separate visible media button, and retains static reduced-motion/no-JavaScript behavior. The stronger architectural motif remains decorative, visible and bounded on all headers.

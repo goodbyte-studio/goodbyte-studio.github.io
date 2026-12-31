@@ -544,3 +544,27 @@ h1,h2,h3,.brand{font-weight:700;font-family:var(--display);letter-spacing:-.045e
 .discipline-ribbon{min-height:46px}.discipline-viewport:focus-visible{outline:2px solid #0b0c0d;outline-offset:-3px}
 @media(prefers-reduced-motion:no-preference){.js .discipline-viewport{overflow:hidden}.js .discipline-ribbon{min-height:50px}.js .discipline-group{padding-block:10px}}
 @media(max-width:620px){.studio-discipline-band{padding-block:8px}.discipline-ribbon{min-height:44px}.js .discipline-ribbon{min-height:44px}.discipline-group,.js .discipline-group{padding-block:9px;gap:22px}.discipline-pause{min-width:44px;min-height:44px;margin-block:0;border-radius:2px}}
+
+/* Cohesive visible architectural motif: intentional presence on every public page header. */
+:root{--architecture-line:color-mix(in srgb,var(--ink) 5.2%,transparent);--architecture-ink:var(--accent)}
+:root[data-theme="light"]{--architecture-line:#1417190b;--architecture-ink:#56751f}
+.architectural-surface,.studio-hero-editorial{background-size:48px 48px}
+.architectural-surface{background-image:linear-gradient(to right,var(--architecture-line) 1px,transparent 1px),linear-gradient(to bottom,var(--architecture-line) 1px,transparent 1px)}
+.page-geometry{color:var(--architecture-ink);opacity:.42;pointer-events:none}
+.page-geometry svg{width:290px;height:290px;top:-32px;right:max(12px,calc((100vw - 1170px)/2 - 215px))}
+.page-geometry svg+svg{width:142px;height:142px;right:max(230px,calc((100vw - 1170px)/2 + 50px));bottom:-65px;opacity:.7}
+.detail-hero .page-geometry{opacity:.34}.detail-hero .page-geometry svg{right:8px}
+.architectural-surface:after{content:"";position:absolute;bottom:0;left:max(16px,calc((100vw - 1170px)/2));width:65px;height:3px;background:var(--brand-lime);pointer-events:none}
+:root[data-theme="light"] .page-geometry{opacity:.33}:root[data-theme="light"] .detail-hero .page-geometry{opacity:.27}
+.hero-geometry{opacity:.34}:root[data-theme="light"] .hero-geometry{opacity:.28}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.studio-hero-editorial:hover .hero-geometry,.architectural-surface:hover .page-geometry{opacity:.49;transform:translate(-5px,3px)}}
+@media(max-width:820px){.page-geometry svg{width:205px;height:205px;top:5px;right:-27px}.page-geometry svg+svg{width:105px;height:105px;right:30%;bottom:-55px}.page-geometry,.detail-hero .page-geometry{opacity:.30}}
+@media(max-width:420px){.page-geometry svg{width:150px;height:150px;right:-30px;top:-16px}.page-geometry svg+svg{display:block;width:85px;height:85px;right:23%;bottom:-51px}.page-geometry,.detail-hero .page-geometry{opacity:.24}.architectural-surface:after{width:48px}}
+/* The whole stripe is the motion interaction; no separate visible player control. */
+.discipline-ribbon{min-height:46px}.discipline-viewport[role="button"]{cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.js .discipline-ribbon{min-height:46px}.discipline-ribbon:focus-within .discipline-track{animation-play-state:running}.discipline-ribbon:hover .discipline-track,.discipline-viewport:focus-visible .discipline-track,.studio-discipline-band[data-paused="true"] .discipline-track{animation-play-state:paused}}
+@media(max-width:620px){.studio-discipline-band{padding-block:8px}.discipline-ribbon,.js .discipline-ribbon{min-height:40px}.discipline-group,.js .discipline-group{padding-block:9px}}
+/* Useful resource pages share the same restrained room, typography and status hierarchy. */
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.choice-card{border:1px solid var(--line);padding:24px;background:var(--panel);min-width:0;display:flex;flex-direction:column}.choice-card h3{font-size:clamp(1.6rem,2.4vw,2.4rem);margin:12px 0}.choice-card p{color:var(--muted)}.choice-card dl{border-top:1px solid var(--line);margin:20px 0 0;padding-top:14px}.choice-card dt{color:var(--dim);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.choice-card dd{margin:3px 0 16px;color:var(--ink);font-size:14px;line-height:1.5}.choice-card .actions{margin-top:auto;padding-top:16px;gap:14px}.choice-card .text-link{margin-top:0}.site-footer .footer-links{max-width:620px;justify-content:flex-end;gap:4px 16px}
+@media(max-width:820px){.site-footer .footer-links{justify-content:flex-start}.choice-card{padding:20px}}
+@media(max-width:620px){.choice-grid{grid-template-columns:1fr}.choice-card{padding:18px}.site-footer .footer-links{gap:1px 13px}}

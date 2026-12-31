@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'studio/catalog.json').read_text()); base_url=D['brand']['url']; product_ids={p['id'] for p in D['products']}
 paths=[x[0].text.removeprefix(base_url) for x in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(paths)==29 and len(set(paths))==29
+assert len(paths)==33 and len(set(paths))==33
 def localfile(path):
  p=ROOT/unquote(path).lstrip('/')
  return p/'index.html' if p.is_dir() or path.endswith('/') else p
@@ -44,6 +44,10 @@ with sync_playwright() as pw:
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
    assert page.locator('h1').count()==1,(width,path)
    assert page.locator('img:not([alt])').count()==0,(width,path,'missing image alt')
+   if path!='':
+    assert page.locator('.page-geometry').count()==1,(width,path,'missing shared geometry')
+    assert page.locator('.page-geometry').evaluate("e=>parseFloat(getComputedStyle(e).opacity)>=.2"),(width,path,'invisible geometry')
+
    assert 'github' not in page.locator('body').inner_text().lower(),(width,path,'visible hosting/source text')
    assert page.locator('link[rel=canonical]').get_attribute('href')==base_url+path
    assert page.locator('link[rel=stylesheet][href^="/assets/studio/site."][href$=".css"]').count()==1,(width,path,'unversioned CSS')
@@ -54,9 +58,13 @@ with sync_playwright() as pw:
   assert page.locator('.studio-hero h1').count()==1
   track=page.locator('.discipline-track');assert track.evaluate("e=>getComputedStyle(e).animationName")=='discipline-travel'
   assert page.locator('.discipline-clone').get_attribute('aria-hidden')=='true'
-  pause=page.locator('.discipline-pause');pause.click();assert pause.get_attribute('aria-pressed')=='true' and track.evaluate("e=>getComputedStyle(e).animationPlayState")=='paused'
-  pause.click();assert pause.get_attribute('aria-pressed')=='false'
+  ticker=page.locator('.discipline-viewport');assert ticker.get_attribute('role')=='button' and page.locator('.discipline-pause').count()==0
+  ticker.click();assert ticker.get_attribute('aria-pressed')=='true' and track.evaluate("e=>getComputedStyle(e).animationPlayState")=='paused'
+  ticker.press('Space');assert ticker.get_attribute('aria-pressed')=='false'
+  ticker.press('Enter');assert ticker.get_attribute('aria-pressed')=='true'
+  ticker.press('Enter');assert ticker.get_attribute('aria-pressed')=='false'
   assert page.locator('.discipline-ribbon').evaluate("e=>getComputedStyle(e).transform")!='none'
+  assert page.locator('.discipline-group').first.evaluate("e=>getComputedStyle(e).flexWrap")=='nowrap'
   assert page.evaluate("document.querySelector('#studio-title').getBoundingClientRect().top < innerHeight/2"),(width,'hero pushed below viewport')
   assert page.evaluate("getComputedStyle(document.querySelector('.hero-geometry')).position==='absolute'"),(width,'unpositioned decorative geometry')
   assert page.evaluate("Array.from(document.querySelectorAll('.hero-geometry svg')).every(e=>getComputedStyle(e).position==='absolute' && e.getBoundingClientRect().width<=400)"),(width,'oversized decorative SVG')
@@ -133,9 +141,9 @@ with sync_playwright() as pw:
 
   assert not errors,errors
   assert not external,external
-  context.close(); print(f'PASS {width}px: 29 indexable pages, 7 archived, 404, images, studio-first hero, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
+  context.close(); print(f'PASS {width}px: 33 indexable pages, 7 archived, 404, images, studio-first hero, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
  # No JavaScript: links remain visible and all cards crawlable
- c=browser.new_context(reduced_motion='reduce',viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('.discipline-track').evaluate("e=>getComputedStyle(e).animationName")=='none' and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').is_hidden();c.close()
- c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==0 and p.locator('.nav-links').is_visible() and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').is_hidden();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps' and p.locator('#directory article').count()==4;c.close()
+ c=browser.new_context(reduced_motion='reduce',viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('.discipline-track').evaluate("e=>getComputedStyle(e).animationName")=='none' and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').count()==0 and p.locator('.discipline-viewport').get_attribute('role') is None;c.close()
+ c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==0 and p.locator('.nav-links').is_visible() and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').count()==0 and p.locator('.discipline-viewport').get_attribute('role') is None;p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps' and p.locator('#directory article').count()==4;c.close()
  browser.close()
 server.shutdown()

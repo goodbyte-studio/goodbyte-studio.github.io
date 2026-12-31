@@ -3,7 +3,7 @@ The canonical site is this repository. Published pages already live in separate 
 
 ## Per-page source files
 - Studio homepage: studio/content/pages/home.json, brand in studio/catalog.json, plus portfolio cards on the separate Apps page. Apps directory and public navigation are generated from the same product catalog.
-- Studio About, Privacy, Contact and Support: studio/content/pages/about.html, privacy.html, contact.html and support.html. Contact's EMAIL_ROW and EMAIL_NOTICE placeholders are populated from the brand contact switch; leave them in place. Studio FAQ: studio/content/pages/faq.json (questions, answers and verified related links).
+- Studio About, Privacy, Contact and Support: studio/content/pages/about.html, privacy.html, contact.html and support.html. Contact's EMAIL_ROW and EMAIL_NOTICE placeholders are populated from the brand contact switch; leave them in place. Studio FAQ: studio/content/pages/faq.json (questions, answers and verified related links). Separate resource files philosophy.json, whats-new.json, choose.json and security.json hold the four studio resource pages.
 - Every product has its own editable folder: studio/content/products/open-browser, passalong, paperfill, android-assistant.
   - overview.json: feature title, preview-scoped introduction and feature cards.
   - about.json: audience, intended use, development limits.

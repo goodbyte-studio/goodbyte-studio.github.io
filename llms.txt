@@ -9,6 +9,10 @@ Independent Android and web software studio. Product statuses are explicitly lab
 - [Contact](https://theoffbeatstudio.in/contact/)
 - [Support](https://theoffbeatstudio.in/support/)
 - [Studio FAQ](https://theoffbeatstudio.in/faq/)
+- [Our philosophy and how we build](https://theoffbeatstudio.in/philosophy/)
+- [Verified studio and app updates](https://theoffbeatstudio.in/whats-new/)
+- [Compare Android and web apps](https://theoffbeatstudio.in/choose/)
+- [Security, privacy and release transparency](https://theoffbeatstudio.in/security/)
 - [Privacy](https://theoffbeatstudio.in/privacy/)
 - [Official public Google Play developer profile](https://play.google.com/store/apps/dev?id=5277727431790623627) — individual app listings are not yet verified.
 

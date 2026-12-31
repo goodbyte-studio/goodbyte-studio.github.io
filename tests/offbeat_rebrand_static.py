@@ -8,7 +8,7 @@ assert brand['planned_url']=='https://theoffbeatstudio.in/'
 assert brand['name']=='The Offbeat Studio' and brand['developer_name']=='The Offbeat Studio'
 assert brand['contact_email']=='info@theoffbeatstudio.in' and brand['contact_active']
 locs=[n[0].text for n in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(locs)==29 and all(x.startswith(base) for x in locs)
+assert len(locs)==33 and all(x.startswith(base) for x in locs)
 for path in [x.removeprefix(base)+'index.html' for x in locs]+['404.html']:
  page=(ROOT/path).read_text()
  assert 'Goodbyte Studio' not in page,path
@@ -133,3 +133,12 @@ assert '1.0-preview.2' in (ROOT/'work/open-browser/release-notes/index.html').re
 assert all((ROOT/'assets/studio/fonts'/v).is_file() for v in ('SpaceGrotesk.woff2','DMSans.woff2'))
 assert 'srcset="/assets/studio/brand-header-640.jpg' in home and 'loading="lazy"' in home
 print('PASS factual new documentation, FAQ structured data and responsive artwork/font resources')
+
+for route in ('philosophy/','whats-new/','choose/','security/'):
+ assert base+route in locs
+ page=(ROOT/route/'index.html').read_text();assert 'class="page-geometry"' in page and 'https://github.com/' not in page
+ assert 'https://theoffbeatstudio.in/'+route in (ROOT/'llms.txt').read_text()
+assert 'discipline-pause' not in home and 'discipline-description' in home
+assert 'class="choice-card"' in (ROOT/'choose/index.html').read_text()
+assert 'Help centre.' in (ROOT/'support/index.html').read_text()
+print('PASS four accurate studio resources, shared geometry and no visible media control')

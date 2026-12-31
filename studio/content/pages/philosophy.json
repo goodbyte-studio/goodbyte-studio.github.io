@@ -1,0 +1,12 @@
+{
+  "eyebrow":"Studio / Philosophy", "title":"Why we build the way we do.", "seo_title":"Our philosophy and how we build",
+  "description":"The Offbeat Studio's approach to practical software: focused problems, considered interfaces, privacy awareness, verified releases and ongoing maintenance.",
+  "sections":[
+    {"heading":"Start with a real problem", "text":"We want software to make an everyday task easier, not create a second task for the user. A clear purpose helps decide which features matter and which can wait."},
+    {"heading":"Design the quiet parts", "text":"Navigation, readable typography, reliable controls and helpful empty states are part of the product, not decoration. We prefer focused interfaces with a small number of clear choices."},
+    {"heading":"Choose technology for the task", "text":"Android and web software have different constraints. Local processing is valuable when practical, but some features need a connection or third-party service. Each product’s information should describe the actual boundary rather than apply a blanket promise."},
+    {"heading":"Build, test, then explain", "text":"We distinguish experimental previews, restricted alphas and development prototypes. Testing, compatibility, privacy and release readiness shape what we publish. A successful local or emulator test is useful evidence, not proof that every device works."},
+    {"heading":"Maintain practical expectations", "text":"A release note should describe a verified change, not an ambitious plan. We welcome useful feedback and review improvements case by case, without promising dates for every suggestion.", "link":"/whats-new/", "label":"See verified updates"}
+  ],
+  "related":[{"href":"/about/","label":"About the studio"},{"href":"/choose/","label":"Choose an app"},{"href":"/security/","label":"Security and transparency"}]
+}
