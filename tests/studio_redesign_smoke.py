@@ -43,6 +43,7 @@ with sync_playwright() as pw:
    page.evaluate('document.fonts.ready');page.wait_for_function("Array.from(document.images).filter(i=>!i.closest('[hidden]')&&i.loading!=='lazy').every(i=>i.complete&&i.naturalWidth>0)")
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
    assert page.locator('h1').count()==1,(width,path)
+   assert page.locator('img:not([alt])').count()==0,(width,path,'missing image alt')
    assert 'github' not in page.locator('body').inner_text().lower(),(width,path,'visible hosting/source text')
    assert page.locator('link[rel=canonical]').get_attribute('href')==base_url+path
    if shots and path in ('','work/open-browser/','apps/','about/','contact/') and width in (390,1440):
@@ -71,6 +72,7 @@ with sync_playwright() as pw:
   for legacy in ['games/','upcoming/','services/','work/talefm/','work/novelforge/','work/brief-to-page/','work/adtivio/']:
    page.goto(origin+'/'+legacy);assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,follow' and page.locator('h1').count()==1
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,legacy)
+   assert page.locator('img:not([alt])').count()==0,(width,legacy,'missing image alt')
   for pid in product_ids:
    route='/work/'+pid+'/'
    page.goto(origin+route)
@@ -103,6 +105,7 @@ with sync_playwright() as pw:
    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--panel').trim()")=='#fff',route
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route,'light')
    assert page.locator('h1').count()==1 and 'github' not in page.locator('body').inner_text().lower(),route
+   assert page.locator('img:not([alt])').count()==0,(width,route,'missing image alt in light mode')
    if shots and route in ('','apps/','work/open-browser/','work/open-browser/download/','contact/') and width in (390,1440):
     page.screenshot(path=str(Path(shots)/((route.strip('/').replace('/','-') or 'home')+'-light-'+str(width)+'.png')),full_page=True,animations='disabled')
   page.goto(origin+'/')

@@ -35,3 +35,18 @@ for file in ('brand-mark.png','social-preview.png'):
  assert (ROOT/'assets'/file).read_bytes()==(ROOT/'goodbyte-studio-site/assets'/file).read_bytes()
 assert 'location.replace("/"+location.search+location.hash)' in (ROOT/'goodbyte-studio-site/index.html').read_text()
 print('PASS static canonical, all 4 product cards and anchors, crawler config, legacy alias assets and redirect contract')
+
+# Audit every committed HTML document, including pinned historical landing snapshots.
+class ImageAlt(HTMLParser):
+ def __init__(self):super().__init__();self.images=0;self.missing=[]
+ def handle_starttag(self,tag,attrs):
+  if tag=='img':
+   a=dict(attrs);self.images+=1
+   if 'alt' not in a:self.missing.append((self.getpos(),a.get('src','')))
+checked=0;images=0
+for f in sorted(ROOT.rglob('*.html')):
+ if '.git' in f.parts:continue
+ parser=ImageAlt();parser.feed(f.read_text(encoding='utf-8'));checked+=1;images+=parser.images
+ assert not parser.missing,(str(f.relative_to(ROOT)),parser.missing)
+assert checked>=40 and images>=1
+print(f'PASS alt attributes on {images} images across {checked} HTML documents, including archive snapshots')
