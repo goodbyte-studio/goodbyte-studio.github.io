@@ -1,0 +1,12 @@
+{
+  "eyebrow":"Studio / Trust", "title":"Security and transparency.", "seo_title":"Security, privacy and release transparency",
+  "description":"Understand the studio’s verified release information, website data boundaries, product-specific privacy and how to report a concern without sharing sensitive material.",
+  "sections":[
+    {"heading":"Know what you are downloading", "text":"Official product pages distinguish previews from production releases. Open Browser Test 2 is a debug-signed preview with a published SHA-256 checksum. Do not install files from unexpected messages or unverified download sites.", "link":"/work/open-browser/download/", "label":"Verified preview and checksum"},
+    {"heading":"Product privacy is specific", "text":"The tools have different uses, network requirements and release stages. We do not describe all products as completely offline, anonymous, encrypted or audited. Review the privacy information on each product before using it.", "link":"/choose/", "label":"Compare product privacy links"},
+    {"heading":"The studio website", "text":"Theme preferences are stored locally by the site. The site does not collect submissions through an account, payment or contact form. Hosting and external destinations have their own policies; do not treat the website privacy page as a policy for every app.", "link":"/privacy/", "label":"Website privacy details"},
+    {"heading":"Report a security concern safely", "text":"If you find a possible issue, identify the product, version, environment and a minimal description of the behavior. Do not include passwords, account cookies, private documents, personal records or production credentials. Use the studio contact channel. Do not attempt to access other people’s data or disrupt services.", "link":"/contact/", "label":"Studio contact"},
+    {"heading":"What we can verify", "text":"Release and documentation pages state the known preview status and tested behavior. No security certification, penetration-test result or blanket privacy guarantee is claimed. Where evidence changes, the published documentation should be updated."}
+  ],
+  "related":[{"href":"/support/","label":"Help centre"},{"href":"/faq/","label":"Studio FAQ"},{"href":"/whats-new/","label":"Verified updates"}]
+}
