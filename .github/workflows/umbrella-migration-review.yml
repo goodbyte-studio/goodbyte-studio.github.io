@@ -38,6 +38,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python studio/build.py && git diff --exit-code
       - run: python tests/migration_static.py
+      - run: python tests/offbeat_rebrand_static.py
       - run: python tests/migration_smoke.py
       - run: python tests/studio_redesign_smoke.py
       - run: python tests/talefm_host_smoke.py

@@ -2,6 +2,7 @@ import re,json,xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
+CANONICAL=json.loads((ROOT/'studio/catalog.json').read_text())['brand']['url']
 class Page(HTMLParser):
  def __init__(self):
   super().__init__();self.ids=[];self.cards=[];self.hrefs=[];self.canon=[]
@@ -19,13 +20,13 @@ for href in p.hrefs:
  assert not any(x in href.lower() for x in ('magic-apply','gswitch','local-video-studio','manim','ctv_payables','offline-assistant'))
  if href.startswith('#') and href!='#': assert href[1:] in p.ids,href
  if href.startswith('assets/'): assert (ROOT/href).is_file()
-assert p.canon==['https://goodbyte-studio.github.io/']
+assert p.canon==[CANONICAL]
 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S).group(1))
 assert len(data['@graph'][2]['itemListElement'])==8
 assert all(i['item']['url'].split('#')[1] in p.cards for i in data['@graph'][2]['itemListElement'])
 assert 'Magic-Apply-Jobs' not in (ROOT/'robots.txt').read_text()
 assert 'NovelForge/sitemap.xml' in (ROOT/'robots.txt').read_text()
-assert ET.parse(ROOT/'sitemap.xml').getroot()[0][0].text=='https://goodbyte-studio.github.io/'
+assert ET.parse(ROOT/'sitemap.xml').getroot()[0][0].text==CANONICAL
 for file in ('brand-mark.png','social-preview.png'):
  assert (ROOT/'assets'/file).read_bytes()==(ROOT/'goodbyte-studio-site/assets'/file).read_bytes()
 assert 'location.replace("/"+location.search+location.hash)' in (ROOT/'goodbyte-studio-site/index.html').read_text()

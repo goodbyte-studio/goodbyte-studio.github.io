@@ -2,6 +2,7 @@ import json, re, threading, functools, http.server, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+CANONICAL=json.loads((ROOT/'studio/catalog.json').read_text())['brand']['url']
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -17,7 +18,7 @@ with sync_playwright() as pw:
   assert page.locator('#directory article').count()==8
   assert set(page.locator('#directory article').evaluate_all('(els)=>els.map(e=>e.id)'))==expected
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-  assert page.locator('link[rel=canonical]').get_attribute('href')=='https://goodbyte-studio.github.io/'
+  assert page.locator('link[rel=canonical]').get_attribute('href')==CANONICAL
   data=json.loads(page.locator('script[type="application/ld+json"]').text_content())
   assert len(data['@graph'][2]['itemListElement'])==8
   for card,slug in [('open-browser','Open-Browser'),('brief-to-page','brief-to-page-app')]:

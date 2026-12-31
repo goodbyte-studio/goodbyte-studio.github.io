@@ -1,10 +1,14 @@
 {
   "brand": {
-    "name": "Goodbyte Studio",
+    "name": "Offbeat Studios",
     "tagline": "Make things a little differently.",
-    "url": "https://goodbyte-studio.github.io/",
+    "url": "https://theoffbeatstudio.in/",
     "github": "https://github.com/goodbyte-studio",
-    "year": "2026"
+    "year": "2027",
+    "developer_name": "The Offbeat Studios",
+    "copyright_years": "2026–2027",
+    "contact_email": "info@theoffbeatstudio.in",
+    "contact_active": false
   },
   "products": [
     {
