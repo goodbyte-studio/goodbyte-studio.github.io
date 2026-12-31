@@ -139,6 +139,7 @@ for route in ('philosophy/','whats-new/','choose/','security/'):
  page=(ROOT/route/'index.html').read_text();assert 'class="page-geometry"' in page and 'https://github.com/' not in page
  assert 'https://theoffbeatstudio.in/'+route in (ROOT/'llms.txt').read_text()
 assert 'discipline-pause' not in home and 'discipline-description' in home
+assert 'class="hero-coordinate"' not in home, 'unnecessary homepage coordinate label'
 assert 'class="choice-card"' in (ROOT/'choose/index.html').read_text()
 assert 'Help centre.' in (ROOT/'support/index.html').read_text()
 print('PASS four accurate studio resources, shared geometry and no visible media control')
