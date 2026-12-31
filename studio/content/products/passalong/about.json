@@ -1,0 +1,20 @@
+{
+  "sections": [
+    [
+      "Who it is for",
+      "People who have something useful to give away, need an item or want to borrow it. A local sharing experience should make practical reuse easier, not require a marketplace payment."
+    ],
+    [
+      "How the intended flow works",
+      "A person lists an item, another requests it, and both arrange a handover. Registration and public listings remain restricted while the alpha is reviewed."
+    ],
+    [
+      "Privacy and safety direction",
+      "Avoid including a private home address in a listing. Plan safe handovers and use only the information needed for the exchange. Moderation, reporting and data deletion still require release-readiness checks."
+    ],
+    [
+      "Availability",
+      "A restricted Android and web alpha exists. There is no open public registration, public download or invitation link here."
+    ]
+  ]
+}

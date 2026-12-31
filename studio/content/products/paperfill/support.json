@@ -1,0 +1,34 @@
+{
+  "sections": [
+    [
+      "Start with a supported form",
+      "Test a non-sensitive PDF with editable fields. The complete public release is not announced and scanned forms may require features still in development."
+    ],
+    [
+      "Unexpected fields or export",
+      "Preserve the original file, review filled values, and inspect the exported copy before use. Record the document type and what did not work, not the document itself."
+    ],
+    [
+      "What remains in development",
+      "Broader OCR and scanned-form overlays, signatures and full Android/web feature parity are not production-ready promises."
+    ],
+    [
+      "Feedback",
+      "Describe the exact steps using synthetic or redacted sample content. Do not send confidential documents."
+    ]
+  ],
+  "faq": [
+    [
+      "Is PaperFill publicly released?",
+      "No complete production app release has been announced; the public website explains the product direction."
+    ],
+    [
+      "Can it fill scanned forms?",
+      "Broader scanned-form and OCR support is still in development. Supported PDF field workflows were tested separately."
+    ],
+    [
+      "Should I upload my original forms?",
+      "No upload is requested on this studio website. Keep important documents private and use safe samples when testing prototypes."
+    ]
+  ]
+}

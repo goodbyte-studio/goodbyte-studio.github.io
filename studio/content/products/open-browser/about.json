@@ -1,0 +1,20 @@
+{
+  "sections": [
+    [
+      "Who it is for",
+      "Android users who sometimes need a desktop-style page layout without opening a full desktop browser. Start with the ordinary mobile layout, switch page rendering when needed, and keep tabs and bookmarks organized."
+    ],
+    [
+      "How to try the preview safely",
+      "Open Browser Test 2 is available from the studio Download page. It is a debug-signed development preview and installs separately. Check compatibility before relying on it for important browsing. No Google Play production release is announced."
+    ],
+    [
+      "What it does not promise",
+      "A desktop-oriented page view does not guarantee every website will work. Site policies, identity checks and authentication requirements still apply. Private browsing does not make you anonymous to websites or networks."
+    ],
+    [
+      "What feedback is useful",
+      "Record the Android version, app build, the page behavior, and the steps that reproduce the issue. Do not share passwords, session cookies or confidential website content."
+    ]
+  ]
+}

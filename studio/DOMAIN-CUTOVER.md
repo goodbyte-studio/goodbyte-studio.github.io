@@ -1,6 +1,6 @@
 # The Offbeat Studio: GitHub Pages custom-domain review
 
-The studio remains on existing GitHub Pages hosting; Wix remains registrar and Cloudflare provides DNS/email only. The approved canonical host is `theoffbeatstudio.in` (singular studio). The interim rebrand retains the current live GitHub Pages canonical origin until the approved custom domain is verified. On cutover, update studio/catalog.json brand.url to planned_url, regenerate and test before publication. This review branch does **not** enable the new domain, add a CNAME, deploy, or change DNS. Contact routing remains pending and is not represented as functional. Product repositories and their continuous work remain paused.
+The studio remains on existing GitHub Pages hosting; Wix remains registrar and Cloudflare provides DNS/email only. The approved canonical host is `theoffbeatstudio.in` (singular studio). The verified custom domain is now the configured public canonical origin in studio/catalog.json; the operator coordinates Pages custom domain and DNS settings separately. Regenerate and test before publication. This review branch does **not** alter CNAME, deploy, or change DNS. Contact routing remains pending and is not represented as functional. Product repositories and their continuous work remain paused.
 
 ## Preflight and cutover (owner-directed only)
 

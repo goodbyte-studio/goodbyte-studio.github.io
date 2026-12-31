@@ -22,9 +22,8 @@ with sync_playwright() as pw:
   data=json.loads(page.locator('script[type="application/ld+json"]').text_content())
   assert len(data['@graph'][2]['itemListElement'])==4
   for card in expected:
-   resource='download' if card=='open-browser' else 'availability'
-   assert page.locator(f'#{card} a[href="/work/{card}/{resource}/"]').count()==1
-   assert page.locator(f'#{card} a[href="/work/{card}/privacy/"]').count()==1
+   assert page.locator(f'#{card} a').count()==1
+   assert page.locator(f'#{card} a[href="/work/{card}/"]').count()==1
   assert page.locator('#directory a[href^="https://"]').count()==0
   assert page.locator('#directory a[href*="Magic-Apply-Jobs"], #directory a[href*="Gswitch"], #directory a[href*="local-video-studio"], #directory a[href*="manim"]').count()==0
   page.locator('#search').fill('paperfill')

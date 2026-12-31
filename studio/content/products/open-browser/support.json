@@ -1,0 +1,42 @@
+{
+  "sections": [
+    [
+      "Before installing",
+      "Use the exact APK and checksum on the Download page. Test 2 is debug-signed and installs separately; keep earlier installations. It starts with a fresh browser state."
+    ],
+    [
+      "A website does not load",
+      "Check your internet connection and Android System WebView installation. Try a neutral public website first. Desktop layout does not override a site’s browser compatibility or access requirements."
+    ],
+    [
+      "A sign-in expires",
+      "Use ordinary browsing if you want site-controlled sessions to persist. Websites may revoke or expire their own sessions."
+    ],
+    [
+      "Prepare feedback",
+      "Record app version, Android version and steps to reproduce the problem, without credentials, private page contents or session cookies."
+    ]
+  ],
+  "faq": [
+    [
+      "Does it run Windows on Android?",
+      "No. Open Browser is an Android app using Android System WebView and desktop-style layouts, not a Windows emulator."
+    ],
+    [
+      "Does Test 2 replace my existing app?",
+      "No. Test 2 installs separately and starts fresh. There is no session migration. Do not uninstall your earlier app just to install it."
+    ],
+    [
+      "Are private tabs completely anonymous?",
+      "No. They avoid normal local browsing history; cookie isolation depends on compatible WebView features. Websites and networks can still observe their connections."
+    ],
+    [
+      "Is it Google Chrome?",
+      "No. Open Browser is independent and does not support the full Chrome extension ecosystem."
+    ],
+    [
+      "Does desktop mode guarantee access?",
+      "No. Site policies, identity checks and authentication requirements still apply. Use websites only where permitted."
+    ]
+  ]
+}

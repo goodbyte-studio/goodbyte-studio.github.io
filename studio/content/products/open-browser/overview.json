@@ -1,0 +1,30 @@
+{
+  "headline": "Everyday desktop-layout browsing.",
+  "intro": "Documented capabilities of the Test 2 Android preview; website compatibility and access requirements remain site-controlled.",
+  "features": [
+    [
+      "Desktop and mobile layouts",
+      "Choose a desktop-style viewport or mobile layout. Individual website settings can be remembered."
+    ],
+    [
+      "Organized tabs",
+      "Switch ordinary and private tabs; reopen recently closed regular tabs."
+    ],
+    [
+      "Personal start page",
+      "Pin useful bookmarks, browse recent sites and choose your preferred search engine."
+    ],
+    [
+      "Bookmarks and downloads",
+      "Find saved links, browsing history and downloaded files from dedicated screens."
+    ],
+    [
+      "Private browsing options",
+      "Private tabs avoid normal local history. Cookie and storage isolation depends on supported Android System WebView features."
+    ],
+    [
+      "Flexible reading",
+      "Adjust page text size and appearance; the preview includes supported PDF and DOCX offline viewing."
+    ]
+  ]
+}

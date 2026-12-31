@@ -2,12 +2,12 @@
   "brand": {
     "name": "The Offbeat Studio",
     "tagline": "Make things a little differently.",
-    "url": "https://goodbyte-studio.github.io/",
+    "url": "https://theoffbeatstudio.in/",
     "year": "2027",
     "developer_name": "The Offbeat Studio",
     "copyright_years": "2026–2027",
     "contact_email": "info@theoffbeatstudio.in",
-    "contact_active": false,
+    "contact_active": true,
     "planned_url": "https://theoffbeatstudio.in/"
   },
   "products": [
@@ -28,24 +28,6 @@
         "Browser",
         "WebView"
       ],
-      "details": [
-        [
-          "Switch the page view",
-          "Explore a desktop-oriented web layout from an Android phone. Website compatibility depends on the site and device."
-        ],
-        [
-          "Keep familiar browsing tools",
-          "Use tabs, bookmarks and session management; Test 2 is a separate experimental installation."
-        ],
-        [
-          "Preview, not a stable release",
-          "The preview passed emulator tab-persistence testing. Physical-device acceptance remains to be verified."
-        ],
-        [
-          "Privacy approach",
-          "A lightweight browser with ordinary and private browsing modes. Website behavior and compatibility depend on the site and Android device. No claim of anonymity or bypassing site security is made."
-        ]
-      ],
       "links": [
         [
           "Download preview",
@@ -54,24 +36,6 @@
         [
           "Privacy",
           "/work/open-browser/privacy/"
-        ]
-      ],
-      "about": [
-        [
-          "Who it is for",
-          "Android users who sometimes need a desktop-style page layout without opening a full desktop browser. Start with the ordinary mobile layout, switch page rendering when needed, and keep tabs and bookmarks organized."
-        ],
-        [
-          "How to try the preview safely",
-          "Open Browser Test 2 is available from the studio Download page. It is a debug-signed development preview and installs separately. Check compatibility before relying on it for important browsing. No Google Play production release is announced."
-        ],
-        [
-          "What it does not promise",
-          "A desktop-oriented page view does not guarantee every website will work. Site policies, identity checks and authentication requirements still apply. Private browsing does not make you anonymous to websites or networks."
-        ],
-        [
-          "What feedback is useful",
-          "Record the Android version, app build, the page behavior, and the steps that reproduce the issue. Do not share passwords, session cookies or confidential website content."
         ]
       ],
       "plate_label": "Desktop view"
@@ -92,16 +56,6 @@
         "Community",
         "Sharing"
       ],
-      "details": [
-        [
-          "The idea",
-          "Give items a second home, ask for something you need or arrange a loan within a community."
-        ],
-        [
-          "Development status",
-          "A restricted alpha exists; public registration and public listings are not open. No private home address is required in the intended public listing design."
-        ]
-      ],
       "links": [
         [
           "Availability",
@@ -110,24 +64,6 @@
         [
           "Privacy",
           "/work/passalong/privacy/"
-        ]
-      ],
-      "about": [
-        [
-          "Who it is for",
-          "People who have something useful to give away, need an item or want to borrow it. A local sharing experience should make practical reuse easier, not require a marketplace payment."
-        ],
-        [
-          "How the intended flow works",
-          "A person lists an item, another requests it, and both arrange a handover. Registration and public listings remain restricted while the alpha is reviewed."
-        ],
-        [
-          "Privacy and safety direction",
-          "Avoid including a private home address in a listing. Plan safe handovers and use only the information needed for the exchange. Moderation, reporting and data deletion still require release-readiness checks."
-        ],
-        [
-          "Availability",
-          "A restricted Android and web alpha exists. There is no open public registration, public download or invitation link here."
         ]
       ],
       "plate_label": "Give. Request. Lend."
@@ -148,20 +84,6 @@
         "PDF",
         "Android"
       ],
-      "details": [
-        [
-          "The goal",
-          "Make a blank PDF or scanned form easier to fill without manually rebuilding it."
-        ],
-        [
-          "Planned workflow",
-          "Import a document, review detected fields, add information and export the result. The product is in development."
-        ],
-        [
-          "Privacy approach",
-          "The web prototype processes supported documents locally in the browser; broader OCR and parity work remains in development."
-        ]
-      ],
       "links": [
         [
           "Availability",
@@ -170,24 +92,6 @@
         [
           "Privacy",
           "/work/paperfill/privacy/"
-        ]
-      ],
-      "about": [
-        [
-          "Who it is for",
-          "People who need to fill ordinary PDFs without printing or rebuilding forms. Start with an existing document and review detected fields before committing any changes."
-        ],
-        [
-          "Prototype scope",
-          "The Android and web prototypes are in development. Earlier web tests covered supported PDF import, editable fields and export; scanned-form OCR and full Android/web parity remain in development."
-        ],
-        [
-          "Safer document handling",
-          "Do not use sensitive personal, employer or financial forms to test an unfinished prototype. The web prototype processes supported documents locally; broader features must be reviewed before public release."
-        ],
-        [
-          "Availability",
-          "The public website explains the concept. It is not a production document-processing service, and no public release of the complete product is announced."
         ]
       ],
       "plate_label": "Import. Fill. Export."
@@ -208,20 +112,6 @@
         "Android",
         "Privacy"
       ],
-      "details": [
-        [
-          "The direction",
-          "Explore useful local assistance with optional online capabilities and user-controlled automation."
-        ],
-        [
-          "Development status",
-          "The assistant is in development. Availability and supported device capabilities are not yet announced."
-        ],
-        [
-          "Privacy approach",
-          "Local-first assistance and explicit permission controls are design goals. No claim of unrestricted device access or background call handling is made."
-        ]
-      ],
       "links": [
         [
           "Availability",
@@ -230,24 +120,6 @@
         [
           "Privacy",
           "/work/android-assistant/privacy/"
-        ]
-      ],
-      "about": [
-        [
-          "Who it is for",
-          "Android users who want practical help with personal routines and reminders without depending on an always-online service."
-        ],
-        [
-          "What the prototype explores",
-          "Offline-first assistance, locally stored context and optional online features, with user-controlled automation. A connected flavor and offline-only approach have been explored; available device capabilities will vary."
-        ],
-        [
-          "Permission boundaries",
-          "The goal is explicit, narrow permissions and review-before-enable controls. The app does not promise unrestricted access to other apps, calls or device functions. Supported system roles and Android permissions still apply."
-        ],
-        [
-          "Availability",
-          "The assistant is in development. No production build, model compatibility list or store launch has been announced."
         ]
       ],
       "plate_label": "Local-first help"

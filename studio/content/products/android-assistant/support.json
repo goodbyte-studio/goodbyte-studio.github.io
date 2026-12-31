@@ -1,0 +1,34 @@
+{
+  "sections": [
+    [
+      "Current access",
+      "The assistant remains under development, with no public production download or announced launch."
+    ],
+    [
+      "Device compatibility",
+      "Do not assume every device supports every model or action. Actual supported capabilities require device-specific validation."
+    ],
+    [
+      "Control and permissions",
+      "Only enable permissions and automation you understand. Development prototypes should be tested with non-sensitive information and reversible actions."
+    ],
+    [
+      "Feedback",
+      "Record the device and relevant app behavior, excluding conversation contents, private notes, keys and credentials."
+    ]
+  ],
+  "faq": [
+    [
+      "Can I install the assistant today?",
+      "No public production build is announced."
+    ],
+    [
+      "Will it work fully offline?",
+      "Offline-first is the product direction; supported actions and models will vary by device and implementation."
+    ],
+    [
+      "Can it control everything on my phone?",
+      "No. System roles, permissions and APIs define supported capabilities; unrestricted device access is not promised."
+    ]
+  ]
+}

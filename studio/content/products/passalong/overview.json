@@ -1,0 +1,30 @@
+{
+  "headline": "Give, request or lend useful things.",
+  "intro": "Restricted alpha direction; public registration and listings are not open.",
+  "features": [
+    [
+      "Give items a second home",
+      "List useful things that another person might need in the intended community-sharing flow."
+    ],
+    [
+      "Ask for an item",
+      "Request needed items instead of assuming a purchase is required."
+    ],
+    [
+      "Arrange a handover",
+      "The intended flow is a request, coordination and completion. Safe handover guidance is essential."
+    ],
+    [
+      "Lending direction",
+      "Explore temporary sharing as a distinct workflow, not a paid marketplace."
+    ],
+    [
+      "Community scope",
+      "Public listing, registration and moderation must pass release-readiness gates."
+    ],
+    [
+      "No public signup yet",
+      "The Android and web alpha remain restricted."
+    ]
+  ]
+}

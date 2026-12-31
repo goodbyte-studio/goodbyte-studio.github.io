@@ -1,0 +1,20 @@
+{
+  "sections": [
+    [
+      "Who it is for",
+      "People who need to fill ordinary PDFs without printing or rebuilding forms. Start with an existing document and review detected fields before committing any changes."
+    ],
+    [
+      "Prototype scope",
+      "The Android and web prototypes are in development. Earlier web tests covered supported PDF import, editable fields and export; scanned-form OCR and full Android/web parity remain in development."
+    ],
+    [
+      "Safer document handling",
+      "Do not use sensitive personal, employer or financial forms to test an unfinished prototype. The web prototype processes supported documents locally; broader features must be reviewed before public release."
+    ],
+    [
+      "Availability",
+      "The public website explains the concept. It is not a production document-processing service, and no public release of the complete product is announced."
+    ]
+  ]
+}
