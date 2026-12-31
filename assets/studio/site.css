@@ -26,3 +26,13 @@ h1,h2,h3,.brand{font-weight:700;font-family:var(--display);letter-spacing:-.045e
 
 /* Concept sketches stay quieter than active product previews. */
 .concept-card {background:transparent;border-top:1px solid var(--line);padding-inline:0}.concept-card .app-icon {background:transparent;border:0;width:44px;height:44px;flex:0 0 44px;font-size:25px}.concept-card .card-head {align-items:flex-start}.concept-card .meta {color:var(--muted)}
+
+/* Editorial product plates: no fabricated screenshots, glows or ornamental wireframes. */
+.product-plate{width:100%;min-height:330px;padding:28px 32px 25px;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--pc);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.plate-top,.plate-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;color:var(--muted);font:600 11px/1.6 var(--body);letter-spacing:.06em;text-transform:uppercase}.plate-top{padding-bottom:16px;border-bottom:1px solid var(--line)}.plate-bottom{padding-top:16px;border-top:1px solid var(--line)}
+.plate-center{display:flex;align-items:center;gap:24px;min-width:0}.plate-center .app-icon{width:84px;height:84px;flex:0 0 84px;font-size:28px}.plate-center strong{font:700 clamp(2rem,4.4vw,4.6rem)/.98 var(--display);letter-spacing:-.05em;overflow-wrap:anywhere}
+.card{background:var(--panel);border-top:1px solid color-mix(in srgb,var(--pc) 32%,var(--line))}.concept-card{background:transparent;border-top:1px solid var(--line)}
+.site-header .brand img,.site-footer .brand img{border-radius:3px}.article-body h2{font-size:clamp(1.48rem,2.2vw,2rem)}
+@media(max-width:900px){.product-plate{min-height:260px;padding:20px;gap:20px}.plate-center .app-icon{width:64px;height:64px;flex-basis:64px}.plate-center{gap:15px}}
+@media(max-width:820px){.nav{min-height:64px;flex-wrap:wrap;gap:10px;padding-block:8px}.nav-links{width:100%;flex-wrap:wrap;gap:6px 20px;order:3;padding-bottom:5px;display:flex}.js .nav-links{display:none}.js .nav-links[data-open=true]{display:flex}.js .menu{display:grid}.nav-actions{gap:6px}}
+@media(max-width:620px){.product-plate{min-height:220px;padding:18px;gap:20px}.plate-center strong{font-size:clamp(1.8rem,8vw,2.6rem)}.plate-center .app-icon{width:58px;height:58px;flex-basis:58px}.plate-top,.plate-bottom{font-size:10px;letter-spacing:.04em}.brand{font-size:16px}}

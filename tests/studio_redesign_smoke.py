@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'studio/catalog.json').read_text()); base_url=D['brand']['url']; product_ids={p['id'] for p in D['products']}
 paths=[x[0].text.removeprefix(base_url) for x in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(paths)==10 and len(set(paths))==10
+assert len(paths)==16 and len(set(paths))==16
 def localfile(path):
  p=ROOT/unquote(path).lstrip('/')
  return p/'index.html' if p.is_dir() or path.endswith('/') else p
@@ -55,13 +55,13 @@ with sync_playwright() as pw:
   page.get_by_role('button',name='Next featured project').click();assert page.locator('[data-slide="0"]').is_visible()
   page.get_by_role('button',name='Previous featured project').click();assert page.locator('[data-slide="3"]').is_visible()
   assert page.locator('#directory article').count()==4
-  if width<=620:
+  if width<=820:
    assert page.locator('.nav-links').is_hidden()
    page.get_by_role('button',name='Toggle navigation').click();assert page.locator('.nav-links').is_visible()
   page.locator('.nav-links').get_by_text('Upcoming',exact=True).click()
   assert page.url==origin+'/upcoming/' and page.locator('.concept-card').count()==3
   assert page.locator('.concept-card a').count()==0
-  for legacy in ['games/','services/','work/talefm/','work/novelforge/','work/brief-to-page/','work/adtivio/']:
+  for legacy in ['games/','work/talefm/','work/novelforge/','work/brief-to-page/','work/adtivio/']:
    page.goto(origin+'/'+legacy);assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,follow' and page.locator('h1').count()==1
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,legacy)
   page.locator('#theme').click();assert page.locator('html').get_attribute('data-theme')=='light'
@@ -69,7 +69,7 @@ with sync_playwright() as pw:
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
   assert not external,external
-  context.close(); print(f'PASS {width}px: 10 indexable pages, 6 archived, 404, images, carousel, navigation, persisted theme; no external calls or page errors',flush=True)
+  context.close(); print(f'PASS {width}px: 16 indexable pages, 5 archived, 404, images, carousel, navigation, persisted theme; no external calls or page errors',flush=True)
  # No JavaScript: links remain visible and all cards crawlable
  c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==4 and p.locator('.nav-links').is_visible();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps';c.close()
  browser.close()
