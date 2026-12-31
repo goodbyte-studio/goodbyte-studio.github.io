@@ -1,0 +1,10 @@
+{
+  "title":"Open Browser release history.",
+  "description":"Verified public development preview history. No production release or future launch date is implied.",
+  "sections":[
+    ["Test 2 · 1.0-preview.2", "The published experimental Android 7.0+ preview is a separate, debug-signed installation. It does not migrate sessions or replace a previous installed app. Its verified APK and checksum are on the Download page."],
+    ["Verified changes", "Ordinary tab state persists across relaunch with exactly one active regular tab; private tabs are excluded from restored ordinary sessions. The compact navigation, bookmark and tab-switch regression checks passed in an Android emulator."],
+    ["Known limits", "Physical-device acceptance is still pending. Desktop-style rendering depends on WebView and individual sites; a desktop viewport cannot guarantee access or authentication. Private cookie isolation depends on WebView capabilities."],
+    ["Future updates", "A production-signed update channel and public Google Play release are not established. No further public version or launch date is announced here. Release notes will be updated only for verified published artifacts."]
+  ]
+}

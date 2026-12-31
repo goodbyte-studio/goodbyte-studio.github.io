@@ -4,6 +4,6 @@
 :root[data-theme="light"]{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#141719;--muted:#4b5055;--dim:#62686c;--line:#e1e5e8;--accent:#365512;--accent-ink:#172211;--focus:#3b5812;--control-border:#858c92}
 :root{--brand-lime:#d9f767;--brand-ink:#0b0c0d;--space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;--section-sm:48px;--section-lg:80px;--motion-fast:150ms;--motion-enter:450ms;--grid-unit:48px}
 
-@font-face{font-family:StudioDisplay;src:url('/assets/studio/fonts/SpaceGrotesk.woff') format('woff');font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:StudioText;src:url('/assets/studio/fonts/DMSans.woff') format('woff');font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:StudioDisplay;src:url('/assets/studio/fonts/SpaceGrotesk.woff2') format('woff2'),url('/assets/studio/fonts/SpaceGrotesk.woff') format('woff');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:StudioText;src:url('/assets/studio/fonts/DMSans.woff2') format('woff2'),url('/assets/studio/fonts/DMSans.woff') format('woff');font-weight:100 1000;font-style:normal;font-display:swap}
 :root{--display:StudioDisplay,system-ui,sans-serif;--body:StudioText,system-ui,sans-serif}

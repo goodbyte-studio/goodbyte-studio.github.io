@@ -13,7 +13,7 @@ APK=RELEASE_DATA['apk']; CHECKSUMS=RELEASE_DATA['checksums']; SHA=RELEASE_DATA['
 def about_content(p):return read_page(p['id'],'about')['sections']
 def base(p): return '/work/'+p['id']+'/'
 def sections(p):
- return [('Overview',''),('About','about/'),('Download','download/') if p['id']==OPEN else ('Availability','availability/'),('Privacy','privacy/'),('Support','support/')]
+ return [('Overview',''),('About','about/'),('Download','download/') if p['id']==OPEN else ('Availability','availability/'),('Privacy','privacy/'),('Support','support/')]+([('Getting started','getting-started/'),('Release notes','release-notes/')] if p['id']==OPEN else [])
 def resource_paths(p):return [base(p)+suffix for _,suffix in sections(p)[2:]]
 def product_nav(p,path):
  return '<nav class="wrap product-nav" aria-label="'+H(p['name'])+' product navigation">'+''.join(f'<a href="{base(p)}{suffix}"'+(' aria-current="page"' if path==base(p)+suffix else '')+f'>{label}</a>' for label,suffix in sections(p))+'</nav>'
@@ -54,3 +54,11 @@ def render_resources(p,wrap,title_section,write,studio_name):
   if suffix=='support/':
    full+='<section class="wrap section" id="faq"><div class="section-head"><h2>FAQ</h2><p>Answers for the documented preview or current development status.</p></div><div class="faq-list">'+''.join(f'<details><summary>{H(q)}</summary><p>{H(a)}</p></details>' for q,a in c['faq'])+'</div></section>'
   write(path,wrap(full,path,p['name']+(' privacy' if suffix=='privacy/' else ' support')+' | '+studio_name,description))
+
+# Additional Open Browser documentation is grounded in the verified Test 2 artifact.
+ if open_browser:
+  for page,label in [('getting-started','Getting started'),('release-notes','Release notes')]:
+   d=read_page(OPEN,page);path=root+page+'/'
+   body=article(d['sections'])
+   aside=f'<a class="text-link" href="{root}download/">Verified APK and checksum →</a><a class="text-link" href="{root}support/">Product help →</a>'
+   write(path,wrap(resource_layout(p,path,d['title'],d['description'],body,aside,title_section),path,label+' | '+p['name']+' | '+studio_name,d['description']))

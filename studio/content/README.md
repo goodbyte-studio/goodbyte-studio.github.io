@@ -3,7 +3,7 @@ The canonical site is this repository. Published pages already live in separate 
 
 ## Per-page source files
 - Studio homepage: studio/content/pages/home.json, brand in studio/catalog.json, plus portfolio cards on the separate Apps page. Apps directory and public navigation are generated from the same product catalog.
-- Studio About, Privacy, Contact and Support: studio/content/pages/about.html, privacy.html, contact.html and support.html. Contact's EMAIL_ROW and EMAIL_NOTICE placeholders are populated from the brand contact switch; leave them in place.
+- Studio About, Privacy, Contact and Support: studio/content/pages/about.html, privacy.html, contact.html and support.html. Contact's EMAIL_ROW and EMAIL_NOTICE placeholders are populated from the brand contact switch; leave them in place. Studio FAQ: studio/content/pages/faq.json (questions, answers and verified related links).
 - Every product has its own editable folder: studio/content/products/open-browser, passalong, paperfill, android-assistant.
   - overview.json: feature title, preview-scoped introduction and feature cards.
   - about.json: audience, intended use, development limits.
@@ -11,6 +11,7 @@ The canonical site is this repository. Published pages already live in separate 
   - availability.json (other apps): verified current release/registration status, not a promise.
   - privacy.json: product preview data-handling boundaries.
   - support.json: product help and FAQ.
+  - getting-started.json and release-notes.json (Open Browser only): verified preview guidance and release facts.
 - The common product layout lives in studio/product_pages.py; product overview/About share the studio shell in studio/build.py. The actual public output routes remain work/<id>/, work/<id>/about/, work/<id>/download/ or availability/, work/<id>/privacy/, work/<id>/support/. Existing older independent site routes remain accessible.
 
 ## Single shared UI
