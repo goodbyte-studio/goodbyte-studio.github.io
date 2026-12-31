@@ -8,7 +8,7 @@ assert brand['planned_url']=='https://theoffbeatstudio.in/'
 assert brand['name']=='The Offbeat Studio' and brand['developer_name']=='The Offbeat Studio'
 assert brand['contact_email']=='info@theoffbeatstudio.in' and brand['contact_active']
 locs=[n[0].text for n in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(locs)==28 and all(x.startswith(base) for x in locs)
+assert len(locs)==26 and all(x.startswith(base) for x in locs)
 for path in [x.removeprefix(base)+'index.html' for x in locs]+['404.html']:
  page=(ROOT/path).read_text()
  assert 'Goodbyte Studio' not in page,path
@@ -27,8 +27,8 @@ if (ROOT/'CNAME').exists(): assert (ROOT/'CNAME').read_text().strip()=='theoffbe
 # Domain setting is managed separately; this PR must not add or overwrite a CNAME.
 catalog=json.loads((ROOT/'studio/catalog.json').read_text())
 assert [p['name'] for p in catalog['products']]==['Open Browser','PassAlong','PaperFill','Offline Assistant']
-assert len(catalog['concepts'])==3
-for path in ['games/','work/novelforge/','work/brief-to-page/','work/talefm/','work/adtivio/']:
+assert 'concepts' not in catalog
+for path in ['games/','upcoming/','services/','work/novelforge/','work/brief-to-page/','work/talefm/','work/adtivio/']:
  assert base+path not in locs
  page=(ROOT/path/'index.html').read_text()
  assert '<meta name="robots" content="noindex,follow">' in page
@@ -50,11 +50,16 @@ download=(ROOT/'work/open-browser/download/index.html').read_text()
 assert 'https://github.com/goodbyte-studio/Open-Browser/releases/download/v1.0-preview.2/open-browser-test2.apk' in download
 assert 'f5caecb96dbc45fba2d481b723d1659a6cfba1d808358b2c2101d06c9f4155db' in download
 assert 'open-browser-source.zip' not in download
-assert 'Upcoming concepts' in (ROOT/'index.html').read_text()
-# Canonical product cards and homepage hero each have exactly one product destination.
+assert 'Upcoming concepts' not in (ROOT/'index.html').read_text()
+assert 'data-slide=' not in (ROOT/'index.html').read_text()
+assert 'class="studio-hero studio-hero-editorial"' in (ROOT/'index.html').read_text()
+# Studio homepage contains no individual products; separate app cards have one product destination.
 home=(ROOT/'index.html').read_text()
+assert 'class="principle-grid"' in home and 'id="directory"' not in home
+assert all(p['name'] not in home for p in catalog['products'])
+apps=(ROOT/'apps/index.html').read_text()
 for p in catalog['products']:
- card=re.search(r'<article class="card" id="'+p['id']+r'".*?</article>',home,re.S)[0]
+ card=re.search(r'<article class="card" id="'+p['id']+r'".*?</article>',apps,re.S)[0]
  assert len(re.findall(r'<a ',card))==1 and ('/work/'+p['id']+'/') in card
 for loc in locs:
  page=(ROOT/(loc.removeprefix(base)+'index.html')).read_text()
@@ -62,7 +67,7 @@ for loc in locs:
  for href in re.findall(r'href="https://github.com/[^"]+"',page):
   assert href.endswith('open-browser-test2.apk"') or href.endswith('SHA256SUMS.txt"'),href
 
-assert all(base+name in locs for name in ('services/','privacy/','support/'))
+assert all(base+name in locs for name in ('privacy/','support/'))
 for p in catalog['products']:
  path=ROOT/'work'/p['id']/'about/index.html'
  assert path.exists() and 'Developed by' in path.read_text() and path.read_text().count('<h2>')>=4
@@ -74,8 +79,8 @@ for loc in locs:
  assert not re.search(r'href="https://github.com/goodbyte-studio(?:/[^"/]+)?"',page)
  assert 'mailto:info@theoffbeatstudio.in' in page
 
-assert 'Exploring concept' in (ROOT/'upcoming/index.html').read_text()
-print('PASS brand and interim canonical, four visible products, archived routes, concepts, inbound contact link and domain untouched')
+assert 'Exploring concept' not in (ROOT/'upcoming/index.html').read_text()
+print('PASS brand and interim canonical, four visible products, archived routes, studio-first homepage, inbound contact link and domain untouched')
 
 # Token contrast is verified, not assumed.
 def lum(h):
@@ -84,8 +89,36 @@ def lum(h):
  return .2126*x[0]+.7152*x[1]+.0722*x[2]
 def ratio(a,b):
  x,y=sorted([lum(a),lum(b)]);return (y+.05)/(x+.05)
-t=json.loads((ROOT/'studio/theme-tokens.json').read_text())
-light=t['light'];assert light['background']=='#FFFFFF'
+t=json.loads((ROOT/'design-system/tokens.json').read_text())
+light=t['light'];assert light['background']=='#FFFFFF' and light['panel']=='#FFFFFF'
 assert all(ratio(light[x],light['background'])>=4.5 for x in ('ink','muted','secondary','accentText'))
 assert ratio(light['primaryText'],light['primaryFill'])>=4.5
 assert ratio(light['controlBorder'],light['background'])>=3
+
+# Exact approved brand art and verification-gated Play presence.
+import hashlib
+expected_assets={
+ 'assets/brand-mark-dark.svg':'4aecb5074e0552b5a971594785e810f6d19bb41cd6047e34e93407647ff480ce',
+ 'assets/social-preview.png':'0fa74204e52b99649a617742ccea67e734cf9139bffbdd98b7f1f0fae42593f0',
+ 'assets/studio/brand-header.jpg':'5c36a977ba192ae066788cf96f4692cfeffa596124710d516acb811e3309ced0'}
+for path,sha in expected_assets.items():assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==sha,path
+play=json.loads((ROOT/'studio/play-store.json').read_text())
+assert play['developer']['verified_public_profile'] and play['developer']['public_apps_observed']==0
+assert set(play['products'])=={p['id'] for p in catalog['products']}
+for pid,state in play['products'].items():
+ assert state['status']=='coming_soon' and not state['verified_public_listing'] and state['listing_url'] is None
+ page=(ROOT/'work'/pid/'index.html').read_text()
+ assert 'Coming soon on Google Play</button>' in page and 'disabled aria-disabled="true"' in page
+ resource='download' if pid=='open-browser' else 'availability'
+ page=(ROOT/'work'/pid/resource/'index.html').read_text()
+ assert 'Coming soon on Google Play</button>' in page and 'disabled aria-disabled="true"' in page
+for loc in locs:
+ page=(ROOT/(loc.removeprefix(base)+'index.html')).read_text()
+ assert '/assets/brand-mark-dark.svg' in page
+ assert 'href="/upcoming/"' not in page and 'href="/services/"' not in page
+ assert 'https://play.google.com/store/apps/details?id=' not in page
+ assert 'The OffBeat Studios Pvt. Ltd.' not in page
+about=(ROOT/'about/index.html').read_text();assert 'Developer profile on Google Play' in about and '/assets/studio/brand-header.jpg' in about
+assert '/assets/studio/contact-map.svg' in (ROOT/'contact/index.html').read_text()
+assert 'https://play.google.com/store/apps/dev?id=5277727431790623627' in home
+print('PASS approved exact mark/header/social, legitimate developer profile, disabled app slots, studio-first nav and no former concept/service exposure')

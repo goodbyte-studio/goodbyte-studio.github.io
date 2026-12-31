@@ -1,0 +1,15 @@
+{
+  "developer": {
+    "profile_url": "https://play.google.com/store/apps/dev?id=5277727431790623627",
+    "verified_public_profile": true,
+    "public_apps_observed": 0,
+    "checked_at": "2027-01-01",
+    "note": "Exact public developer profile verified, no app listings visible. Do not publish any individual store link before checking the real listing."
+  },
+  "products": {
+    "open-browser": {"status": "coming_soon", "listing_url": null, "verified_public_listing": false},
+    "passalong": {"status": "coming_soon", "listing_url": null, "verified_public_listing": false},
+    "paperfill": {"status": "coming_soon", "listing_url": null, "verified_public_listing": false},
+    "android-assistant": {"status": "coming_soon", "listing_url": null, "verified_public_listing": false}
+  }
+}

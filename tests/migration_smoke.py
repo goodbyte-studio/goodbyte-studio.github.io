@@ -15,10 +15,15 @@ with sync_playwright() as pw:
   page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(base+'/')
+  assert page.locator('#directory article').count()==0
+  assert all(n not in page.locator('body').inner_text() for n in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
+  assert page.locator('link[rel=canonical]').get_attribute('href')==CANONICAL
+  assert page.locator('.studio-hero h1').count()==1 and page.locator('.studio-hero a[href^="/work/"]').count()==0
+  page.goto(base+'/apps/')
   assert page.locator('#directory article').count()==4
   assert set(page.locator('#directory article').evaluate_all('(els)=>els.map(e=>e.id)'))==expected
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-  assert page.locator('link[rel=canonical]').get_attribute('href')==CANONICAL
+  assert page.locator('link[rel=canonical]').get_attribute('href')==CANONICAL+'apps/'
   data=json.loads(page.locator('script[type="application/ld+json"]').text_content())
   assert len(data['@graph'][2]['itemListElement'])==4
   for card in expected:
@@ -26,6 +31,8 @@ with sync_playwright() as pw:
    assert page.locator(f'#{card} a[href="/work/{card}/"]').count()==1
   assert page.locator('#directory a[href^="https://"]').count()==0
   assert page.locator('#directory a[href*="Magic-Apply-Jobs"], #directory a[href*="Gswitch"], #directory a[href*="local-video-studio"], #directory a[href*="manim"]').count()==0
+  assert page.locator('[data-slide], #feature-controls').count()==0
+  page.goto(base+'/apps/')
   page.locator('#search').fill('paperfill')
   assert page.locator('#directory article:visible').count()==1
   assert page.locator('#paperfill').is_visible()
@@ -40,7 +47,8 @@ with sync_playwright() as pw:
   page.goto(base+'/goodbyte-studio-site/?utm=legacy#talefm')
   page.wait_for_url(base+'/?utm=legacy#talefm')
   assert page.locator('#talefm').is_visible() and 'archived listing' in page.locator('#talefm').inner_text()
-  assert page.locator('#directory article').count()==4
+  assert page.locator('#directory article').count()==0
+  page.goto(base+'/#open-browser');assert page.locator('#open-browser').is_visible() and page.locator('#open-browser a[href="/work/open-browser/"]').count()==1
   assert not errors,errors
   page.close()
  browser.close()

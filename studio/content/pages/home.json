@@ -1,0 +1,42 @@
+{
+  "eyebrow": "Independent software studio",
+  "intro": "We build practical Android and web apps around everyday needs. Thoughtful design, straightforward controls and purposeful features.",
+  "primary_label": "Explore our apps",
+  "about_label": "About the studio",
+  "invitation_title": "Write to the studio.",
+  "invitation_text": "Tell us about the problem, the workflow or the small thing that could be easier. We welcome thoughtful ideas and product feedback.",
+  "approach_title": "Focused software built to stay out of your way.",
+  "approach_intro": "We start with real needs and make each detail count.",
+  "principles": [
+    {
+      "label": "FOCUS",
+      "title": "Single-purpose tools",
+      "text": "Make the important actions easy to find and leave out features that add noise."
+    },
+    {
+      "label": "PRIVACY",
+      "title": "Considered data choices",
+      "text": "Favor local processing where practical and clearly describe each product’s privacy boundaries."
+    },
+    {
+      "label": "CLARITY",
+      "title": "Honest release status",
+      "text": "Label previews, restricted alphas and development builds plainly."
+    },
+    {
+      "label": "CRAFT",
+      "title": "Calm interfaces",
+      "text": "Thoughtful layouts, readable type, predictable interactions and accessibility."
+    }
+  ],
+  "portfolio_title": "Discover what we make.",
+  "portfolio_intro": "Explore the studio’s work, each product’s purpose and its current release status.",
+  "headline_first": "THE OFFBEAT",
+  "headline_second": "STUDIO",
+  "discipline_strip": [
+    "Android software",
+    "Web utilities",
+    "Design with purpose",
+    "Considered details"
+  ]
+}
