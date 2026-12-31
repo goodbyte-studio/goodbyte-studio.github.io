@@ -1,0 +1,30 @@
+{
+  "headline": "From blank form to filled PDF.",
+  "intro": "Current Android and web prototypes; the complete public product is still in development.",
+  "features": [
+    [
+      "Import a document",
+      "Open a supported PDF in the prototype and keep the original unchanged."
+    ],
+    [
+      "Review form fields",
+      "Inspect supported existing PDF fields before applying information."
+    ],
+    [
+      "Edit and export",
+      "Earlier web tests verified editable PDF form fields, review, export and reopening."
+    ],
+    [
+      "Planned OCR",
+      "Scanned-form overlays and broader OCR are development work, not a production feature promise."
+    ],
+    [
+      "Reusable details",
+      "The product direction includes user-controlled reusable information; web parity remains in development."
+    ],
+    [
+      "Local processing",
+      "The supported web prototype processes documents locally in the browser."
+    ]
+  ]
+}

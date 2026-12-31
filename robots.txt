@@ -35,6 +35,6 @@ User-agent: Bytespider
 User-agent: Diffbot
 Allow: /
 
-Sitemap: https://goodbyte-studio.github.io/sitemap.xml
+Sitemap: https://theoffbeatstudio.in/sitemap.xml
 Sitemap: https://goodbyte-studio.github.io/Open-Browser/sitemap.xml
 Sitemap: https://goodbyte-studio.github.io/paper-fill-site/sitemap.xml

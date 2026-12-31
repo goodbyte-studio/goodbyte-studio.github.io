@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'studio/catalog.json').read_text()); base_url=D['brand']['url']; product_ids={p['id'] for p in D['products']}
 paths=[x[0].text.removeprefix(base_url) for x in ET.parse(ROOT/'sitemap.xml').getroot()]
-assert len(paths)==16 and len(set(paths))==16
+assert len(paths)==28 and len(set(paths))==28
 def localfile(path):
  p=ROOT/unquote(path).lstrip('/')
  return p/'index.html' if p.is_dir() or path.endswith('/') else p
@@ -43,6 +43,7 @@ with sync_playwright() as pw:
    page.evaluate('document.fonts.ready');page.wait_for_function("Array.from(document.images).filter(i=>!i.closest('[hidden]')&&i.loading!=='lazy').every(i=>i.complete&&i.naturalWidth>0)")
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
    assert page.locator('h1').count()==1,(width,path)
+   assert 'github' not in page.locator('body').inner_text().lower(),(width,path,'visible hosting/source text')
    assert page.locator('link[rel=canonical]').get_attribute('href')==base_url+path
    if shots and path in ('','work/open-browser/','apps/','about/','contact/') and width in (390,1440):
     page.screenshot(path=str(Path(shots)/((path.strip('/').replace('/','-') or 'home')+'-'+str(width)+'.png')),full_page=True, animations='disabled')
@@ -64,12 +65,52 @@ with sync_playwright() as pw:
   for legacy in ['games/','work/talefm/','work/novelforge/','work/brief-to-page/','work/adtivio/']:
    page.goto(origin+'/'+legacy);assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,follow' and page.locator('h1').count()==1
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,legacy)
+  for pid in product_ids:
+   route='/work/'+pid+'/'
+   page.goto(origin+route)
+   nav=page.locator('.product-nav')
+   assert nav.locator('a').count()==5 and nav.locator('a[aria-current=page]').inner_text()=='Overview'
+   nav.get_by_text('About',exact=True).click();assert page.url==origin+route+'about/'
+   assert page.locator('.product-nav a[aria-current=page]').inner_text()=='About'
+   label='Download' if pid=='open-browser' else 'Availability'
+   page.locator('.product-nav').get_by_text(label,exact=True).click()
+   assert page.url==origin+route+label.lower()+'/'
+   if pid=='open-browser':
+    assert page.locator('a[href$="/open-browser-test2.apk"]').count()==1
+    assert page.locator('.release-hash').inner_text()=='f5caecb96dbc45fba2d481b723d1659a6cfba1d808358b2c2101d06c9f4155db'
+   else:assert page.locator('a[href$=".apk"],a[href*="/releases/download/"]').count()==0
+   page.locator('.product-nav').get_by_text('Privacy',exact=True).click();assert page.url==origin+route+'privacy/'
+   page.locator('.product-nav').get_by_text('Support',exact=True).click();assert page.url==origin+route+'support/'
+   page.locator('.faq-list summary').first.click()
+   assert page.locator('.faq-list details[open]').count()==1
   page.locator('#theme').click();assert page.locator('html').get_attribute('data-theme')=='light'
   page.locator('.site-header .brand').click();page.wait_for_function("document.documentElement.dataset.theme==='light'")
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  assert page.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(255, 255, 255)'
+  assert page.locator('meta[name=theme-color]').get_attribute('content')=='#ffffff'
+  for route in paths+['404.html']:
+   resp=page.goto(origin+'/'+route);assert resp.status==200,(route,resp.status)
+   page.evaluate('document.fonts.ready')
+   assert page.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(255, 255, 255)',route
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route,'light')
+   assert page.locator('h1').count()==1 and 'github' not in page.locator('body').inner_text().lower(),route
+   if shots and route in ('','work/open-browser/','work/open-browser/download/','contact/') and width in (390,1440):
+    page.screenshot(path=str(Path(shots)/((route.strip('/').replace('/','-') or 'home')+'-light-'+str(width)+'.png')),full_page=True,animations='disabled')
+  page.goto(origin+'/')
+  assert page.locator('#directory article').count()==4
+  assert page.locator('#directory article a').count()==4
+  page.get_by_role('button',name='Show PassAlong').click();assert page.locator('[data-slide="1"]').is_visible()
+  page.locator('#search').fill('paperfill');assert page.locator('#directory article:visible').count()==1
+  page.locator('#search').fill('no-match');assert page.locator('#empty').is_visible()
+  page.locator('#reset').click();assert page.locator('#directory article:visible').count()==4
+  for pid in product_ids:
+   page.goto(origin+'/work/'+pid+'/')
+   page.locator('.product-nav').get_by_text('Support',exact=True).click()
+   page.locator('.faq-list summary').first.click();assert page.locator('.faq-list details[open]').count()==1
+
   assert not errors,errors
   assert not external,external
-  context.close(); print(f'PASS {width}px: 16 indexable pages, 5 archived, 404, images, carousel, navigation, persisted theme; no external calls or page errors',flush=True)
+  context.close(); print(f'PASS {width}px: 28 indexable pages, 5 archived, 404, images, carousel, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
  # No JavaScript: links remain visible and all cards crawlable
  c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==4 and p.locator('.nav-links').is_visible();p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps';c.close()
  browser.close()

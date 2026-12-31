@@ -1,0 +1,30 @@
+{
+  "headline": "An assistant that starts locally.",
+  "intro": "Offline-first Android assistant concept and prototypes; no public production release.",
+  "features": [
+    [
+      "Offline-first direction",
+      "The aim is useful help even when an internet connection is unavailable."
+    ],
+    [
+      "Personal routines",
+      "Explore reminders, routines and personal context with explicit user control."
+    ],
+    [
+      "Optional online capability",
+      "Connected features are optional rather than a requirement for every action."
+    ],
+    [
+      "Permission controls",
+      "The design direction uses narrow permissions and review-before-enable controls."
+    ],
+    [
+      "Local processing",
+      "Local models and device compatibility need individual validation."
+    ],
+    [
+      "Preview boundaries",
+      "No unrestricted device, call or cross-app access is promised."
+    ]
+  ]
+}

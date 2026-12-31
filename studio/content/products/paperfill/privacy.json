@@ -1,0 +1,20 @@
+{
+  "sections": [
+    [
+      "Supported prototype processing",
+      "Earlier web prototype tests used local browser processing for supported PDF forms; do not infer the same behavior for future or unrelated features."
+    ],
+    [
+      "Sensitive documents",
+      "Use non-sensitive sample PDFs when testing. Financial, identity, medical and employer documents may contain private data. Do not share them in a feedback report."
+    ],
+    [
+      "Editing and export",
+      "Review stored or imported information before export. Preserve an original copy and check the output before sending it anywhere."
+    ],
+    [
+      "Release gate",
+      "The full product’s privacy and permissions must be reviewed before production release. This page describes known prototype scope, not a completed production privacy policy."
+    ]
+  ]
+}

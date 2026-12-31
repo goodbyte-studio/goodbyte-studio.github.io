@@ -1,0 +1,16 @@
+{
+  "sections": [
+    [
+      "Restricted alpha",
+      "Android and web alpha work exists but registration, public listings and public invitation links are not open."
+    ],
+    [
+      "No public build or invitation",
+      "This studio page does not provide a public APK, public invite or signup. Do not provide personal details to unofficial forms."
+    ],
+    [
+      "What must be verified",
+      "Privacy, moderation, reporting, deletion, dispute handling and locality safety need release-readiness review before an open launch."
+    ]
+  ]
+}

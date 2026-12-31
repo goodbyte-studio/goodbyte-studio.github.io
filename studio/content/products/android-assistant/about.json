@@ -1,0 +1,20 @@
+{
+  "sections": [
+    [
+      "Who it is for",
+      "Android users who want practical help with personal routines and reminders without depending on an always-online service."
+    ],
+    [
+      "What the prototype explores",
+      "Offline-first assistance, locally stored context and optional online features, with user-controlled automation. A connected flavor and offline-only approach have been explored; available device capabilities will vary."
+    ],
+    [
+      "Permission boundaries",
+      "The goal is explicit, narrow permissions and review-before-enable controls. The app does not promise unrestricted access to other apps, calls or device functions. Supported system roles and Android permissions still apply."
+    ],
+    [
+      "Availability",
+      "The assistant is in development. No production build, model compatibility list or store launch has been announced."
+    ]
+  ]
+}

@@ -21,11 +21,10 @@ with sync_playwright() as pw:
   assert page.locator('link[rel=canonical]').get_attribute('href')==CANONICAL
   data=json.loads(page.locator('script[type="application/ld+json"]').text_content())
   assert len(data['@graph'][2]['itemListElement'])==4
-  for card,slug in [('open-browser','Open-Browser')]:
-   website=page.locator(f'#{card} a[href="https://goodbyte-studio.github.io/{slug}/"]')
-   assert website.count()==1 and website.is_visible(),(width,card)
-   assert page.locator(f'#{card} a[href="https://github.com/goodbyte-studio/{slug}"]').count()==0
-  assert page.locator('#open-browser a[href="https://github.com/goodbyte-studio/Open-Browser/releases/tag/v1.0-preview.2"]').count()==1
+  for card in expected:
+   assert page.locator(f'#{card} a').count()==1
+   assert page.locator(f'#{card} a[href="/work/{card}/"]').count()==1
+  assert page.locator('#directory a[href^="https://"]').count()==0
   assert page.locator('#directory a[href*="Magic-Apply-Jobs"], #directory a[href*="Gswitch"], #directory a[href*="local-video-studio"], #directory a[href*="manim"]').count()==0
   page.locator('#search').fill('paperfill')
   assert page.locator('#directory article:visible').count()==1

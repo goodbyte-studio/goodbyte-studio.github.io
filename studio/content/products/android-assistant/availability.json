@@ -1,0 +1,16 @@
+{
+  "sections": [
+    [
+      "In development",
+      "Offline-first Android assistant prototypes are in development. Connected and offline-only approaches have been explored."
+    ],
+    [
+      "Current public release status",
+      "There is no announced production build, download, Android model compatibility list or Google Play launch."
+    ],
+    [
+      "Release gates",
+      "Verify supported devices, on-device capability, permissions, memory behavior and safe user control before offering public access."
+    ]
+  ]
+}

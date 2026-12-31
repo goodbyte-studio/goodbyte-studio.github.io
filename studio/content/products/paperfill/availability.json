@@ -1,0 +1,16 @@
+{
+  "sections": [
+    [
+      "Development status",
+      "Android and web prototypes exist. Supported PDF import, editable fields and export passed earlier private web tests. Full Android/web parity, scanned-form overlays and broader OCR remain in development."
+    ],
+    [
+      "Public availability",
+      "The current public site is informational. A production document-processing service or complete public app release has not been announced."
+    ],
+    [
+      "What to expect",
+      "This studio product area provides public information only; it does not represent a production upload service."
+    ]
+  ]
+}

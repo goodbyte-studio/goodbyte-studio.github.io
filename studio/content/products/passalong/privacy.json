@@ -1,0 +1,20 @@
+{
+  "sections": [
+    [
+      "Listing privacy direction",
+      "Avoid including your private home address or other unnecessary sensitive details in public listings. Only information needed for an exchange should be shared."
+    ],
+    [
+      "Contact and handover",
+      "Do not disclose personal contact or precise location information until a suitable exchange workflow and safety controls are verified. Plan safe handovers."
+    ],
+    [
+      "Restricted alpha",
+      "Public registration and listings are not open. Data deletion, moderation, report handling and consent behavior are release-readiness requirements."
+    ],
+    [
+      "No data collection here",
+      "This studio product page does not accept registration, listings, location or personal details. It does not replace a final app privacy policy."
+    ]
+  ]
+}

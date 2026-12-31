@@ -3,21 +3,36 @@
 Independent studio portfolio. Product statuses are explicitly labeled.
 
 ## Studio
-- [Apps](https://goodbyte-studio.github.io/apps/)
-- [Upcoming](https://goodbyte-studio.github.io/upcoming/)
-- [About](https://goodbyte-studio.github.io/about/)
-- [Services](https://goodbyte-studio.github.io/services/)
-- [Contact](https://goodbyte-studio.github.io/contact/)
-- [Support](https://goodbyte-studio.github.io/support/)
-- [Privacy](https://goodbyte-studio.github.io/privacy/)
+- [Apps](https://theoffbeatstudio.in/apps/)
+- [Upcoming](https://theoffbeatstudio.in/upcoming/)
+- [About](https://theoffbeatstudio.in/about/)
+- [Services](https://theoffbeatstudio.in/services/)
+- [Contact](https://theoffbeatstudio.in/contact/)
+- [Support](https://theoffbeatstudio.in/support/)
+- [Privacy](https://theoffbeatstudio.in/privacy/)
 
 ## Products
-- [Open Browser](https://goodbyte-studio.github.io/work/open-browser/): Experimental · Test 2. An experimental Android browser for desktop-oriented web layouts, bookmarks and session management. Test 2 passed an Android emulator tab-persistence check and installs separately.
-  - [Website](https://goodbyte-studio.github.io/Open-Browser/)
-  - [Test 2 downloads](https://github.com/goodbyte-studio/Open-Browser/releases/tag/v1.0-preview.2)
-- [PassAlong](https://goodbyte-studio.github.io/work/passalong/): Restricted alpha. A community-sharing app for giving, requesting and lending useful items. Restricted web and Android alpha; public registration is not open.
-- [PaperFill](https://goodbyte-studio.github.io/work/paperfill/): In development. A document-filling studio with Android and web prototypes for reviewing form fields and filled PDF exports; not a public production release.
-  - [Website preview](https://goodbyte-studio.github.io/paper-fill-site/)
-- [Offline Assistant](https://goodbyte-studio.github.io/work/android-assistant/): In development. An offline-first Android personal assistant prototype with optional online capabilities and user-controlled automation; no public production release.
+- [Open Browser](https://theoffbeatstudio.in/work/open-browser/): Experimental · Test 2. An experimental Android browser for desktop-oriented web layouts, bookmarks and session management. Test 2 passed an Android emulator tab-persistence check and installs separately.
+- [PassAlong](https://theoffbeatstudio.in/work/passalong/): Restricted alpha. A community-sharing app for giving, requesting and lending useful items. Restricted web and Android alpha; public registration is not open.
+- [PaperFill](https://theoffbeatstudio.in/work/paperfill/): In development. A document-filling studio with Android and web prototypes for reviewing form fields and filled PDF exports; not a public production release.
+- [Offline Assistant](https://theoffbeatstudio.in/work/android-assistant/): In development. An offline-first Android personal assistant prototype with optional online capabilities and user-controlled automation; no public production release.
+
+## Product resources
+- [Open Browser — About](https://theoffbeatstudio.in/work/open-browser/about/)
+- [Open Browser — Download](https://theoffbeatstudio.in/work/open-browser/download/)
+- [Open Browser — Privacy](https://theoffbeatstudio.in/work/open-browser/privacy/)
+- [Open Browser — Support](https://theoffbeatstudio.in/work/open-browser/support/)
+- [PassAlong — About](https://theoffbeatstudio.in/work/passalong/about/)
+- [PassAlong — Availability](https://theoffbeatstudio.in/work/passalong/availability/)
+- [PassAlong — Privacy](https://theoffbeatstudio.in/work/passalong/privacy/)
+- [PassAlong — Support](https://theoffbeatstudio.in/work/passalong/support/)
+- [PaperFill — About](https://theoffbeatstudio.in/work/paperfill/about/)
+- [PaperFill — Availability](https://theoffbeatstudio.in/work/paperfill/availability/)
+- [PaperFill — Privacy](https://theoffbeatstudio.in/work/paperfill/privacy/)
+- [PaperFill — Support](https://theoffbeatstudio.in/work/paperfill/support/)
+- [Offline Assistant — About](https://theoffbeatstudio.in/work/android-assistant/about/)
+- [Offline Assistant — Availability](https://theoffbeatstudio.in/work/android-assistant/availability/)
+- [Offline Assistant — Privacy](https://theoffbeatstudio.in/work/android-assistant/privacy/)
+- [Offline Assistant — Support](https://theoffbeatstudio.in/work/android-assistant/support/)
 
 No search placement or release date is guaranteed.

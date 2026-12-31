@@ -1,0 +1,20 @@
+{
+  "sections": [
+    [
+      "Local-first direction",
+      "The intended experience favors local processing and explicit user control where practical. Model capability and storage behavior depend on implementation and device."
+    ],
+    [
+      "Optional online features",
+      "Network-connected features are a separate choice. Requests sent to a connected service would be subject to that service’s data handling."
+    ],
+    [
+      "Permission boundaries",
+      "The assistant does not promise unrestricted access to other apps, calls or device functions. Android settings, roles and permissions still apply."
+    ],
+    [
+      "Preview scope",
+      "Full product privacy and security review must precede public release. This studio page does not collect account or assistant memory data."
+    ]
+  ]
+}

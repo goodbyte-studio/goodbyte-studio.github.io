@@ -1,0 +1,34 @@
+{
+  "sections": [
+    [
+      "Current access",
+      "The alpha is restricted. This site does not offer public registration or download."
+    ],
+    [
+      "Sharing and handover direction",
+      "The intended product flow is listing, requesting, coordinating a safe handover, and confirming completion. Do not treat it as a public marketplace."
+    ],
+    [
+      "Safety and feedback",
+      "Report unsafe situations through appropriate available channels; moderation/reporting workflows must be verified before public launch. Never post addresses or sensitive personal details in feedback."
+    ],
+    [
+      "Release status",
+      "Check the Availability page for the current verified status. No open public release date is announced."
+    ]
+  ],
+  "faq": [
+    [
+      "Can I create an account today?",
+      "No open public registration has been announced."
+    ],
+    [
+      "Are payments part of the launch idea?",
+      "The core concept is sharing and giving, not a paid marketplace."
+    ],
+    [
+      "Is it open for local listings?",
+      "Public registration and public listings remain restricted while the alpha is reviewed."
+    ]
+  ]
+}
