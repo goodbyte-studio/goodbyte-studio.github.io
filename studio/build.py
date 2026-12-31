@@ -35,14 +35,25 @@ def logo():
  return f'<a class="brand" href="/" aria-label="{H(NAME)} home"><img src="/assets/brand-mark-dark.svg" width="42" height="42" alt="">{H(NAME)}</a>'
 def nav(path):
  return ''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+f'>{label}</a>' for label,url in NAV)
+FOOTER_GROUPS=[
+ ('Studio',[('About','/about/'),('Philosophy','/philosophy/'),('Contact','/contact/')]),
+ ('Explore',[('Apps','/apps/'),('Choose an app','/choose/'),('What’s new','/whats-new/')]),
+ ('Help & trust',[('Help centre','/support/'),('FAQ','/faq/'),('Security & transparency','/security/'),('Privacy','/privacy/')])
+]
+def footer_navigation(path):
+ groups=[]
+ for label,links in FOOTER_GROUPS:
+  items=''.join(f'<li><a href="{H(url)}"'+(' aria-current="page"' if path==url else '')+f'>{H(title)}</a></li>' for title,url in links)
+  groups.append(f'<div class="footer-group"><h2>{H(label)}</h2><ul>{items}</ul></div>')
+ return ''.join(groups)
 def wrap(body,path,title,desc,graph=None,robots='index,follow,max-image-preview:large'):
  canonical=BASE+path.lstrip('/'); og=BASE+'assets/social-preview.png'
  g=graph if graph is not None else [ORG,WEBSITE,{'@type':'WebPage','@id':canonical+'#page','name':title,'url':canonical,'description':desc,'isPartOf':{'@id':BASE+'#website'}}]
  ld=json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
  meta=f'''<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0b0c0d"><title>{H(title)}</title><meta name="description" content="{H(desc)}"><meta name="robots" content="{H(robots)}"><link rel="canonical" href="{H(canonical)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{H(NAME)}"><meta property="og:title" content="{H(title)}"><meta property="og:description" content="{H(desc)}"><meta property="og:url" content="{H(canonical)}"><meta property="og:image" content="{H(og)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{H(title)}"><meta name="twitter:description" content="{H(desc)}"><meta name="twitter:image" content="{H(og)}"><link rel="icon" type="image/png" href="/assets/brand-mark.png"><link rel="apple-touch-icon" href="/assets/brand-mark.png"><link rel="preload" href="/assets/studio/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{CSS_ASSET}"><script type="application/ld+json">{ld}</script>'''
  head=f'''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="scroll-progress" aria-hidden="true"></div><nav class="wrap nav" aria-label="Main navigation">{logo()}<div class="nav-links" id="navigation">{nav(path)}</div><div class="nav-actions"><button id="theme" class="icon-button" type="button" aria-label="Switch color theme" hidden>☼</button><button type="button" class="icon-button menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden>☰</button></div></nav></header>'''
- foot=f'''<footer class="site-footer"><div class="wrap footer-inner"><div>{logo()}<p>© {H(B['copyright_years'])} {H(DEVELOPER)}. Product licenses are listed separately.</p>{FOOTER_EMAIL}</div><nav class="footer-links" aria-label="Footer navigation">{nav(path)}<a href="/support/">Help centre</a><a href="/faq/">FAQ</a><a href="/philosophy/">Philosophy</a><a href="/whats-new/">What’s new</a><a href="/choose/">Choose an app</a><a href="/security/">Security &amp; transparency</a><a href="/privacy/">Privacy</a>{developer_link()}</nav></div></footer>'''
- return ('<!doctype html>\n<html lang="en"><head>'+meta+'</head><body>'+head+'<main id="main">'+body+'</main>'+foot+f'<script defer src="{JS_ASSET}"></script></body></html>\n').replace('↗︎','<svg class="external-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ foot=f'''<footer class="site-footer"><div class="wrap footer-inner"><div class="footer-grid"><div class="footer-identity">{logo()}<p class="footer-signoff">{H(B['tagline'])}</p><p class="footer-description">Independent Android and web software. Thoughtful tools for everyday life.</p><div class="footer-contact">{FOOTER_EMAIL}{developer_link()}</div></div><nav class="footer-links" aria-label="Footer navigation">{footer_navigation(path)}</nav></div><div class="footer-end"><p>© {H(B['copyright_years'])} {H(DEVELOPER)}. <span>Product licenses are listed separately.</span></p><a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>'''
+ return ('<!doctype html>\n<html lang="en"><head>'+meta+'</head><body id="top">'+head+'<main id="main">'+body+'</main>'+foot+f'<script defer src="{JS_ASSET}"></script></body></html>\n').replace('↗︎','<svg class="external-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 def icon(p):
  content=f'<img src="{H(p["icon"])}" alt="" width="64" height="64">' if p.get('icon') else H(p['symbol'])
  return f'<span class="app-icon" style="--pc:{p["color"]}" aria-hidden="true">{content}</span>'

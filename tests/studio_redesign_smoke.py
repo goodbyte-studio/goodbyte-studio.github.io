@@ -43,6 +43,11 @@ with sync_playwright() as pw:
    page.evaluate('document.fonts.ready');page.wait_for_function("Array.from(document.images).filter(i=>!i.closest('[hidden]')&&i.loading!=='lazy').every(i=>i.complete&&i.naturalWidth>0)")
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
    assert page.locator('h1').count()==1,(width,path)
+   footer=page.locator('.site-footer')
+   assert footer.locator('.footer-group h2').all_text_contents()==['Studio','Explore','Help & trust'],(width,path)
+   assert footer.locator('.footer-links a').count()==10 and footer.locator('.footer-email').count()==1 and footer.locator('.play-profile-link').count()==1
+   assert footer.locator('.footer-top').get_attribute('href')=='#top'
+   assert footer.evaluate("""f=>[...f.querySelectorAll('.footer-links a,.footer-contact a,.footer-top')].every(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>=44&&r.left>=0&&r.right<=innerWidth+1})"""),(width,path,'clipped or undersized footer link')
    assert page.locator('img:not([alt])').count()==0,(width,path,'missing image alt')
    if path!='':
     assert page.locator('.page-geometry').count()==1,(width,path,'missing shared geometry')
@@ -56,6 +61,10 @@ with sync_playwright() as pw:
     page.screenshot(path=str(Path(shots)/((path.strip('/').replace('/','-') or 'home')+'-'+str(width)+'.png')),full_page=True, animations='disabled')
   page.goto(origin+'/')
   assert page.locator('.studio-hero h1').count()==1
+  page.locator('.footer-top').click()
+  page.wait_for_function('window.scrollY <= 2')
+  assert page.locator('.footer-group a[href="/philosophy/"]').count()==1
+  page.goto(origin+'/')
   track=page.locator('.discipline-track');assert track.evaluate("e=>getComputedStyle(e).animationName")=='discipline-travel'
   assert page.locator('.discipline-clone').get_attribute('aria-hidden')=='true'
   ticker=page.locator('.discipline-viewport');assert ticker.get_attribute('role')=='button' and page.locator('.discipline-pause').count()==0
@@ -122,6 +131,8 @@ with sync_playwright() as pw:
    assert page.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(255, 255, 255)',route
    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--panel').trim()")=='#fff',route
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route,'light')
+   assert page.locator('.site-footer .footer-group h2').all_text_contents()==['Studio','Explore','Help & trust']
+   assert page.locator('.site-footer').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(255, 255, 255)'
    assert page.locator('h1').count()==1 and 'github' not in page.locator('body').inner_text().lower(),route
    assert page.locator('img:not([alt])').count()==0,(width,route,'missing image alt in light mode')
    if shots and route in ('','apps/','work/open-browser/','work/open-browser/download/','contact/') and width in (390,1440):
