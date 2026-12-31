@@ -2,17 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://goodbyte-studio.github.io/</loc></url>
   <url><loc>https://goodbyte-studio.github.io/apps/</loc></url>
-  <url><loc>https://goodbyte-studio.github.io/games/</loc></url>
-  <url><loc>https://goodbyte-studio.github.io/services/</loc></url>
+  <url><loc>https://goodbyte-studio.github.io/upcoming/</loc></url>
   <url><loc>https://goodbyte-studio.github.io/about/</loc></url>
   <url><loc>https://goodbyte-studio.github.io/contact/</loc></url>
   <url><loc>https://goodbyte-studio.github.io/support/</loc></url>
-  <url><loc>https://goodbyte-studio.github.io/work/novelforge/</loc></url>
-  <url><loc>https://goodbyte-studio.github.io/work/brief-to-page/</loc></url>
   <url><loc>https://goodbyte-studio.github.io/work/open-browser/</loc></url>
-  <url><loc>https://goodbyte-studio.github.io/work/paperfill/</loc></url>
   <url><loc>https://goodbyte-studio.github.io/work/passalong/</loc></url>
+  <url><loc>https://goodbyte-studio.github.io/work/paperfill/</loc></url>
   <url><loc>https://goodbyte-studio.github.io/work/android-assistant/</loc></url>
-  <url><loc>https://goodbyte-studio.github.io/work/talefm/</loc></url>
-  <url><loc>https://goodbyte-studio.github.io/work/adtivio/</loc></url>
 </urlset>

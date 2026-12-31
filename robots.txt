@@ -1,7 +1,7 @@
 # Everyone is welcome: search engines and AI crawlers alike.
 #
-# This file sits at the root of goodbyte-studio.github.io because crawlers only read robots.txt from the root of a domain.
-# Shared domain rules for all independent public project sites.
+# This file sits at the canonical studio root because crawlers read robots.txt from the root of a domain.
+# Only currently featured public project sitemaps are advertised here; older independent sitemaps remain available at their existing addresses.
 
 User-agent: *
 Allow: /
@@ -35,10 +35,6 @@ User-agent: Bytespider
 User-agent: Diffbot
 Allow: /
 
-Sitemap: https://goodbyte-studio.github.io/NovelForge/sitemap.xml
 Sitemap: https://goodbyte-studio.github.io/sitemap.xml
 Sitemap: https://goodbyte-studio.github.io/Open-Browser/sitemap.xml
-Sitemap: https://goodbyte-studio.github.io/brief-to-page-app/sitemap.xml
 Sitemap: https://goodbyte-studio.github.io/paper-fill-site/sitemap.xml
-Sitemap: https://goodbyte-studio.github.io/adtivio-site/sitemap.xml
-Sitemap: https://goodbyte-studio.github.io/talefm-site/sitemap.xml

@@ -1,35 +1,22 @@
-# Goodbyte Studio
+# Offbeat Studios
 
 Independent studio portfolio. Product statuses are explicitly labeled.
 
 ## Studio
 - [Apps](https://goodbyte-studio.github.io/apps/)
-- [Games](https://goodbyte-studio.github.io/games/)
-- [Services](https://goodbyte-studio.github.io/services/)
+- [Upcoming](https://goodbyte-studio.github.io/upcoming/)
 - [About](https://goodbyte-studio.github.io/about/)
 - [Contact](https://goodbyte-studio.github.io/contact/)
 - [Support](https://goodbyte-studio.github.io/support/)
 
 ## Products
-- [NovelForge](https://goodbyte-studio.github.io/work/novelforge/): Available · v2.5.1. A local-first novel-writing and worldbuilding studio that works with Word documents. Stable v2.5.1 improves safe map renaming and access to the Map Maker from the writing workspace.
-  - [Website](https://goodbyte-studio.github.io/NovelForge/)
-  - [Download v2.5.1](https://goodbyte-studio.github.io/NovelForge/download/)
-  - [Source code](https://github.com/goodbyte-studio/NovelForge)
-  - [Release notes](https://github.com/goodbyte-studio/NovelForge/releases/tag/v2.5.1)
-- [Brief to Page](https://goodbyte-studio.github.io/work/brief-to-page/): Development preview. A local-first publishing studio for finished articles, with editable references and metadata, reviewed CSV or supported Excel batches and HTML export. A new composer supports a paste-to-page workflow with optional public research.
-  - [Website](https://goodbyte-studio.github.io/brief-to-page-app/)
-  - [Public repository](https://github.com/goodbyte-studio/brief-to-page-app)
 - [Open Browser](https://goodbyte-studio.github.io/work/open-browser/): Experimental · Test 2. An experimental Android browser for desktop-oriented web layouts, bookmarks and session management. Test 2 passed an Android emulator tab-persistence check and installs separately.
   - [Website](https://goodbyte-studio.github.io/Open-Browser/)
   - [Repository](https://github.com/goodbyte-studio/Open-Browser)
   - [Test 2 downloads](https://github.com/goodbyte-studio/Open-Browser/releases/tag/v1.0-preview.2)
-- [PaperFill](https://goodbyte-studio.github.io/work/paperfill/): In development. A document-filling studio in development, intended for reviewing detected form fields, working with reusable profiles and exporting filled PDFs.
+- [PassAlong](https://goodbyte-studio.github.io/work/passalong/): Restricted alpha. A community-sharing app for giving, requesting and lending useful items. Restricted web and Android alpha; public registration is not open.
+- [PaperFill](https://goodbyte-studio.github.io/work/paperfill/): In development. A document-filling studio with Android and web prototypes for reviewing form fields and filled PDF exports; not a public production release.
   - [Website preview](https://goodbyte-studio.github.io/paper-fill-site/)
-- [PassAlong](https://goodbyte-studio.github.io/work/passalong/): In development. A community-sharing app for giving away, requesting and lending useful items. Early development; public registration is not open.
-- [Android AI Assistant](https://goodbyte-studio.github.io/work/android-assistant/): In development. An offline-first personal assistant concept with optional online capabilities and user-controlled automation. In development.
-- [TaleFM](https://goodbyte-studio.github.io/work/talefm/): In development. An original fantasy narrative life-sim concept with branching choices, companions and discovery. The game is in development and not yet publicly playable.
-  - [Game website](https://goodbyte-studio.github.io/talefm-site/)
-- [Adtivio](https://goodbyte-studio.github.io/work/adtivio/): Website preview. A web design and advertising service with a live multi-page website preview, concept portfolio, regional pricing guidance and reach calculator. Mockup enquiries are not yet open.
-  - [Website preview](https://goodbyte-studio.github.io/adtivio-site/)
+- [Offline Assistant](https://goodbyte-studio.github.io/work/android-assistant/): In development. An offline-first Android personal assistant prototype with optional online capabilities and user-controlled automation; no public production release.
 
 No search placement or release date is guaranteed.
