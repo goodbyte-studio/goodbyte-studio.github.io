@@ -2,128 +2,16 @@
   "brand": {
     "name": "Offbeat Studios",
     "tagline": "Make things a little differently.",
-    "url": "https://theoffbeatstudio.in/",
+    "url": "https://goodbyte-studio.github.io/",
     "github": "https://github.com/goodbyte-studio",
     "year": "2027",
     "developer_name": "The Offbeat Studios",
     "copyright_years": "2026–2027",
     "contact_email": "info@theoffbeatstudio.in",
-    "contact_active": false
+    "contact_active": false,
+    "planned_url": "https://theoffbeatstudio.in/"
   },
   "products": [
-    {
-      "id": "novelforge",
-      "name": "NovelForge",
-      "kind": "app",
-      "category": "creative",
-      "status": "Available · v2.5.1",
-      "platform": "Windows · macOS · Linux",
-      "color": "#a8a1d5",
-      "icon": "/assets/studio/novelforge.png",
-      "headline": "A place for your next world.",
-      "short": "Write a novel, plan its plot and build its world, all in one local-first workspace.",
-      "description": "A local-first novel-writing and worldbuilding studio that works with Word documents. Stable v2.5.1 improves safe map renaming and access to the Map Maker from the writing workspace.",
-      "tags": [
-        "Writing",
-        "Desktop",
-        "Worldbuilding"
-      ],
-      "shots": [
-        {
-          "src": "/assets/studio/novel-editor.webp",
-          "alt": "NovelForge manuscript editor with chapter navigation"
-        },
-        {
-          "src": "/assets/studio/novel-map.webp",
-          "alt": "NovelForge Map Maker with illustrated fantasy terrain"
-        }
-      ],
-      "details": [
-        [
-          "Write with room to think",
-          "Organize your manuscript into chapters and scenes, with a writing workspace designed to keep the story in view."
-        ],
-        [
-          "Plan the world around it",
-          "Keep characters, places and plot structure together. Create maps and revisit the relationships that shape the story."
-        ],
-        [
-          "Work on your own machine",
-          "NovelForge is available for Windows, macOS and Linux. Read the current release notes and installation guidance before updating."
-        ]
-      ],
-      "links": [
-        [
-          "Website",
-          "https://goodbyte-studio.github.io/NovelForge/"
-        ],
-        [
-          "Download v2.5.1",
-          "https://goodbyte-studio.github.io/NovelForge/download/"
-        ],
-        [
-          "Source code",
-          "https://github.com/goodbyte-studio/NovelForge"
-        ],
-        [
-          "Release notes",
-          "https://github.com/goodbyte-studio/NovelForge/releases/tag/v2.5.1"
-        ]
-      ]
-    },
-    {
-      "id": "brief-to-page",
-      "name": "Brief to Page",
-      "kind": "app",
-      "category": "productivity",
-      "status": "Development preview",
-      "platform": "Desktop · Local web app",
-      "color": "#a6c6a7",
-      "icon": "/assets/studio/brief-to-page.svg",
-      "headline": "Turn a draft into a page.",
-      "short": "Prepare finished articles for the web with page previews, search metadata and export.",
-      "description": "A local-first publishing studio for finished articles, with editable references and metadata, reviewed CSV or supported Excel batches and HTML export. A new composer supports a paste-to-page workflow with optional public research.",
-      "tags": [
-        "Writing",
-        "Publishing",
-        "SEO"
-      ],
-      "shots": [
-        {
-          "src": "/assets/studio/btp-compose.webp",
-          "alt": "Brief to Page new paste-to-page composer with an empty article field",
-          "source": "Verified local development preview; no article content or personal information"
-        },
-        {
-          "src": "/assets/studio/btp-workspace.webp",
-          "alt": "Brief to Page's advanced Publishing Studio workspace"
-        }
-      ],
-      "details": [
-        [
-          "Start with your article",
-          "Paste a finished draft and prepare its headline, keywords and page metadata. The generated result remains editable."
-        ],
-        [
-          "Review before publishing",
-          "Review source and image candidates, check rights and edit references. Research availability depends on the source; candidates are not guarantees of accuracy."
-        ],
-        [
-          "Prepare a batch",
-          "Import supported CSV or single-sheet XLSX workbooks, reorder and review drafts, and export HTML. Publication requires a configured website and review."
-        ]
-      ],
-      "links": [
-        [
-          "Website",
-          "https://goodbyte-studio.github.io/brief-to-page-app/"
-        ],
-        [
-          "Public repository",
-          "https://github.com/goodbyte-studio/brief-to-page-app"
-        ]
-      ]
-    },
     {
       "id": "open-browser",
       "name": "Open Browser",
@@ -153,6 +41,10 @@
         [
           "Preview, not a stable release",
           "The preview passed emulator tab-persistence testing. Physical-device acceptance remains to be verified."
+        ],
+        [
+          "Privacy approach",
+          "A lightweight browser with ordinary and private browsing modes. Website behavior and compatibility depend on the site and Android device. No claim of anonymity or bypassing site security is made."
         ]
       ],
       "links": [
@@ -171,17 +63,45 @@
       ]
     },
     {
+      "id": "passalong",
+      "name": "PassAlong",
+      "kind": "app",
+      "category": "coming-soon",
+      "status": "Restricted alpha",
+      "platform": "Android · Web",
+      "color": "#b1c8a0",
+      "symbol": "PA",
+      "headline": "Make useful things move.",
+      "short": "Give, request or lend useful items in your community. Public registration is not open.",
+      "description": "A community-sharing app for giving, requesting and lending useful items. Restricted web and Android alpha; public registration is not open.",
+      "tags": [
+        "Community",
+        "Sharing"
+      ],
+      "details": [
+        [
+          "The idea",
+          "Give items a second home, ask for something you need or arrange a loan within a community."
+        ],
+        [
+          "Development status",
+          "A restricted alpha exists; public registration and public listings are not open. No private home address is required in the intended public listing design."
+        ]
+      ],
+      "links": []
+    },
+    {
       "id": "paperfill",
       "name": "PaperFill",
       "kind": "app",
       "category": "coming-soon",
       "status": "In development",
-      "platform": "Android · Web planned",
+      "platform": "Android · Web prototype",
       "color": "#d4ad88",
       "icon": "/paper-fill-site/assets/icon.png",
       "headline": "Forms without the fuss.",
       "short": "A document-filling studio for detected fields, reusable details and filled PDF exports.",
-      "description": "A document-filling studio in development, intended for reviewing detected form fields, working with reusable profiles and exporting filled PDFs.",
+      "description": "A document-filling studio with Android and web prototypes for reviewing form fields and filled PDF exports; not a public production release.",
       "tags": [
         "PDF",
         "Android"
@@ -194,6 +114,10 @@
         [
           "Planned workflow",
           "Import a document, review detected fields, add information and export the result. The product is in development."
+        ],
+        [
+          "Privacy approach",
+          "The web prototype processes supported documents locally in the browser; broader OCR and parity work remains in development."
         ]
       ],
       "links": [
@@ -204,45 +128,17 @@
       ]
     },
     {
-      "id": "passalong",
-      "name": "PassAlong",
-      "kind": "app",
-      "category": "coming-soon",
-      "status": "In development",
-      "platform": "Android · Web",
-      "color": "#b1c8a0",
-      "symbol": "PA",
-      "headline": "Make useful things move.",
-      "short": "A community-sharing concept for giving, requesting and lending useful items.",
-      "description": "A community-sharing app for giving away, requesting and lending useful items. Early development; public registration is not open.",
-      "tags": [
-        "Community",
-        "Sharing"
-      ],
-      "details": [
-        [
-          "The idea",
-          "Give items a second home, ask for something you need or arrange a loan within a community."
-        ],
-        [
-          "Development status",
-          "PassAlong is in early development. Public registration and public listings are not open."
-        ]
-      ],
-      "links": []
-    },
-    {
       "id": "android-assistant",
-      "name": "Android AI Assistant",
+      "name": "Offline Assistant",
       "kind": "app",
       "category": "coming-soon",
       "status": "In development",
       "platform": "Android",
       "color": "#9caec9",
-      "symbol": "AI",
+      "symbol": "OA",
       "headline": "A little more help, on your terms.",
-      "short": "An offline-first personal assistant concept with optional online capabilities.",
-      "description": "An offline-first personal assistant concept with optional online capabilities and user-controlled automation. In development.",
+      "short": "An offline-first Android personal assistant, with optional online tools and explicit user controls.",
+      "description": "An offline-first Android personal assistant prototype with optional online capabilities and user-controlled automation; no public production release.",
       "tags": [
         "Android",
         "Privacy"
@@ -255,36 +151,55 @@
         [
           "Development status",
           "The assistant is in development. Availability and supported device capabilities are not yet announced."
+        ],
+        [
+          "Privacy approach",
+          "Local-first assistance and explicit permission controls are design goals. No claim of unrestricted device access or background call handling is made."
         ]
       ],
       "links": []
+    }
+  ],
+  "legacy_profiles": [
+    {
+      "id": "novelforge",
+      "name": "NovelForge",
+      "links": [
+        [
+          "Website",
+          "https://goodbyte-studio.github.io/NovelForge/"
+        ],
+        [
+          "Download v2.5.1",
+          "https://goodbyte-studio.github.io/NovelForge/download/"
+        ],
+        [
+          "Source code",
+          "https://github.com/goodbyte-studio/NovelForge"
+        ],
+        [
+          "Release notes",
+          "https://github.com/goodbyte-studio/NovelForge/releases/tag/v2.5.1"
+        ]
+      ]
+    },
+    {
+      "id": "brief-to-page",
+      "name": "Brief to Page",
+      "links": [
+        [
+          "Website",
+          "https://goodbyte-studio.github.io/brief-to-page-app/"
+        ],
+        [
+          "Public repository",
+          "https://github.com/goodbyte-studio/brief-to-page-app"
+        ]
+      ]
     },
     {
       "id": "talefm",
       "name": "TaleFM",
-      "kind": "game",
-      "category": "coming-soon",
-      "status": "In development",
-      "platform": "Narrative game",
-      "color": "#d7ac91",
-      "icon": "/talefm-site/brand.svg",
-      "headline": "A new world. Your next choice.",
-      "short": "An original fantasy narrative life-sim with branching choices, companions and discovery.",
-      "description": "An original fantasy narrative life-sim concept with branching choices, companions and discovery. The game is in development and not yet publicly playable.",
-      "tags": [
-        "Interactive fiction",
-        "Fantasy"
-      ],
-      "details": [
-        [
-          "An original world",
-          "An interactive fantasy narrative centered on discovery, relationships and choices."
-        ],
-        [
-          "Choices with consequences",
-          "Explore the idea of a branching story, with a consistent cast and world. The public page currently introduces the concept; no public game build is available."
-        ]
-      ],
       "links": [
         [
           "Game website",
@@ -295,39 +210,32 @@
     {
       "id": "adtivio",
       "name": "Adtivio",
-      "kind": "service",
-      "category": "coming-soon",
-      "status": "Website preview",
-      "platform": "Web design · Paid media",
-      "color": "#d9c398",
-      "symbol": "AD",
-      "headline": "A better first impression online.",
-      "short": "A website and digital advertising service preview, with regional package guidance and a calculator.",
-      "description": "A web design and advertising service with a live multi-page website preview, concept portfolio, regional pricing guidance and reach calculator. Mockup enquiries are not yet open.",
-      "tags": [
-        "Business",
-        "Website design"
-      ],
-      "details": [
-        [
-          "Website design",
-          "Explore the service concept, example work and regional package guidance."
-        ],
-        [
-          "Paid media",
-          "Explore advertising service information and an illustrative reach estimator."
-        ],
-        [
-          "Enquiries",
-          "The public site is a preview. Mockup enquiries are not yet open; no payment or customer details are collected through this studio page."
-        ]
-      ],
       "links": [
         [
           "Website preview",
           "https://goodbyte-studio.github.io/adtivio-site/"
         ]
       ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Wallpaper collection",
+      "symbol": "◈",
+      "color": "#b8bd94",
+      "summary": "A curated collection of original wallpapers, with previews for different screen sizes."
+    },
+    {
+      "name": "Focus timer",
+      "symbol": "◷",
+      "color": "#9dbdcc",
+      "summary": "A quiet, compact timer for focused sessions and intentional breaks."
+    },
+    {
+      "name": "Image toolkit",
+      "symbol": "▧",
+      "color": "#d4ad88",
+      "summary": "A lightweight local utility for everyday image resizing and conversion."
     }
   ]
 }

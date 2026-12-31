@@ -21,3 +21,8 @@ h1,h2,h3,.brand{font-weight:700;font-family:var(--display);letter-spacing:-.045e
 
 /* Pending contact is text, not a functioning link, until forwarding is verified. */
 .pending-contact{display:grid;justify-self:start;gap:5px;min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:14px;color:var(--muted)}.pending-contact small{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+
+.concept-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:22px}.concept-card {min-width:0}.legacy-fragment {display:none}.legacy-fragment:target {display:block;padding:24px 0}
+
+/* Concept sketches stay quieter than active product previews. */
+.concept-card {background:transparent;border-top:1px solid var(--line);padding-inline:0}.concept-card .app-icon {background:transparent;border:0;width:44px;height:44px;flex:0 0 44px;font-size:25px}.concept-card .card-head {align-items:flex-start}.concept-card .meta {color:var(--muted)}

@@ -14,20 +14,21 @@ class Page(HTMLParser):
   if tag=='link' and a.get('rel')=='canonical':self.canon.append(a['href'])
 s=(ROOT/'index.html').read_text();p=Page();p.feed(s)
 assert len(p.ids)==len(set(p.ids))
-assert set(p.cards)=={'novelforge','open-browser','brief-to-page','paperfill','talefm','adtivio','passalong','android-assistant'}
-assert len(p.cards)==8
+assert set(p.cards)=={'open-browser','paperfill','passalong','android-assistant'}
+assert len(p.cards)==4
 for href in p.hrefs:
  assert not any(x in href.lower() for x in ('magic-apply','gswitch','local-video-studio','manim','ctv_payables','offline-assistant'))
  if href.startswith('#') and href!='#': assert href[1:] in p.ids,href
  if href.startswith('assets/'): assert (ROOT/href).is_file()
 assert p.canon==[CANONICAL]
 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S).group(1))
-assert len(data['@graph'][2]['itemListElement'])==8
+assert len(data['@graph'][2]['itemListElement'])==4
 assert all(i['item']['url'].split('#')[1] in p.cards for i in data['@graph'][2]['itemListElement'])
 assert 'Magic-Apply-Jobs' not in (ROOT/'robots.txt').read_text()
-assert 'NovelForge/sitemap.xml' in (ROOT/'robots.txt').read_text()
+assert 'Open-Browser/sitemap.xml' in (ROOT/'robots.txt').read_text()
+assert 'NovelForge/sitemap.xml' not in (ROOT/'robots.txt').read_text()
 assert ET.parse(ROOT/'sitemap.xml').getroot()[0][0].text==CANONICAL
 for file in ('brand-mark.png','social-preview.png'):
  assert (ROOT/'assets'/file).read_bytes()==(ROOT/'goodbyte-studio-site/assets'/file).read_bytes()
 assert 'location.replace("/"+location.search+location.hash)' in (ROOT/'goodbyte-studio-site/index.html').read_text()
-print('PASS static canonical, all 8 product cards and anchors, crawler config, legacy alias assets and redirect contract')
+print('PASS static canonical, all 4 product cards and anchors, crawler config, legacy alias assets and redirect contract')

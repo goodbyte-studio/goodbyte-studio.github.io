@@ -28,8 +28,8 @@ def main():
     d.text((64,239),'Offbeat Studios',font=font('SpaceGrotesk.woff',97),fill='#f2f4ef')
     d.text((68,369),'Make things a little differently.',font=font('DMSans.woff',36),fill='#b8beb6')
     d.line((68,500,1132,500),fill='#3c413b',width=2)
-    d.text((68,537),'Apps · Games · Services',font=font('DMSans.woff',26),fill='#b8beb6')
-    d.text((1132,537),'theoffbeatstudio.in',anchor='ra',font=font('DMSans.woff',26),fill=LIME)
+    d.text((68,537),'Apps · Development previews',font=font('DMSans.woff',26),fill='#b8beb6')
+    d.text((1132,537),'Independent software',anchor='ra',font=font('DMSans.woff',26),fill=LIME)
     card.save(ASSETS/'social-preview.png',optimize=True)
     for name in ['brand-mark.png','social-preview.png']:
         (ROOT/'goodbyte-studio-site/assets'/name).write_bytes((ASSETS/name).read_bytes())
