@@ -143,7 +143,26 @@ with sync_playwright() as pw:
   assert not external,external
   context.close(); print(f'PASS {width}px: 33 indexable pages, 7 archived, 404, images, studio-first hero, navigation, persisted theme; light/dark all pages, no external calls or page errors',flush=True)
  # No JavaScript: links remain visible and all cards crawlable
- c=browser.new_context(reduced_motion='reduce',viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('.discipline-track').evaluate("e=>getComputedStyle(e).animationName")=='none' and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').count()==0 and p.locator('.discipline-viewport').get_attribute('role') is None;c.close()
+ # The static stripe must remain evenly composed, not left-packed or clipped.
+ for width in [320,390,480,481,760,761,1100,1101,1500,1501,1920,2048,2560]:
+  for reduced,js in [('reduce',True),('no-preference',False)]:
+   c=browser.new_context(reduced_motion=reduced,java_script_enabled=js,viewport={'width':width,'height':900})
+   p=c.new_page();p.goto(origin+'/');p.evaluate('document.fonts.ready')
+   assert p.locator('.discipline-track').evaluate("e=>getComputedStyle(e).animationName")=='none'
+   assert p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').count()==0 and p.locator('.discipline-viewport').get_attribute('role') is None
+   for mode in (['dark','light'] if js else ['dark']):
+    if mode=='light':p.locator('#theme').click()
+    metrics=p.locator('.discipline-group').first.evaluate("""g=>{
+      const b=g.getBoundingClientRect(), spans=[...g.querySelectorAll('span')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());
+      return {count:spans.length,left:spans[0].left,right:innerWidth-spans.at(-1).right,scroll:g.scrollWidth,client:g.clientWidth,first:spans[0].top,last:spans.at(-1).top};
+    }""")
+    assert metrics['count']>=2 and metrics['scroll']<=metrics['client']+1,(width,mode,metrics)
+    assert min(metrics['left'],metrics['right'])>=0 and abs(metrics['left']-metrics['right'])<=8,(width,mode,metrics)
+    assert max(metrics['left'],metrics['right'])<width*.23,(width,mode,metrics)
+    if shots and reduced=='reduce' and width in (390,2048):
+     p.locator('.studio-discipline-band').screenshot(path=str(Path(shots)/f'ribbon-static-{mode}-{width}.png'))
+   c.close()
+ print('PASS balanced stationary ribbon at 13 widths, with reduced motion and without JavaScript',flush=True)
  c=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=c.new_page();p.goto(origin+'/');assert p.locator('#directory article').count()==0 and p.locator('.nav-links').is_visible() and p.locator('.discipline-clone').is_hidden() and p.locator('.discipline-pause').count()==0 and p.locator('.discipline-viewport').get_attribute('role') is None;p.locator('.nav-links').get_by_text('Apps',exact=True).click();assert p.locator('h1').inner_text()=='Apps' and p.locator('#directory article').count()==4;c.close()
  browser.close()
 server.shutdown()
