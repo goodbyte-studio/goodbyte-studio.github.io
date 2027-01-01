@@ -47,7 +47,7 @@ for p in catalog['products']:
   assert 'The Offbeat Studio' in page
   if p['id']!='open-browser': assert '.apk"' not in page and '/releases/download/' not in page
 download=(ROOT/'work/open-browser/download/index.html').read_text()
-assert 'https://github.com/goodbyte-studio/Open-Browser/releases/download/v1.0-preview.2/open-browser-test2.apk' in download
+assert '/assets/downloads/open-browser-test2.apk' in download
 assert 'f5caecb96dbc45fba2d481b723d1659a6cfba1d808358b2c2101d06c9f4155db' in download
 assert 'open-browser-source.zip' not in download
 assert 'Upcoming concepts' not in (ROOT/'index.html').read_text()
@@ -143,3 +143,6 @@ assert 'class="hero-coordinate"' not in home, 'unnecessary homepage coordinate l
 assert 'class="choice-card"' in (ROOT/'choose/index.html').read_text()
 assert 'Help centre.' in (ROOT/'support/index.html').read_text()
 print('PASS four accurate studio resources, shared geometry and no visible media control')
+
+# Verify historical download remains available independent of repository visibility.
+assert hashlib.sha256((ROOT/"assets/downloads/open-browser-test2.apk").read_bytes()).hexdigest()=="f5caecb96dbc45fba2d481b723d1659a6cfba1d808358b2c2101d06c9f4155db"
