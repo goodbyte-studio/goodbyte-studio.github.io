@@ -1,6 +1,6 @@
 {
   "headline": "Everyday desktop-layout browsing.",
-  "intro": "Documented capabilities of the Test 2 Android preview; website compatibility and access requirements remain site-controlled.",
+  "intro": "DeskLens Browser is the new name of the Open Browser project. The current public download is the separately installed historical Test 2 preview. The DeskLens release is in preparation and is not yet available on Google Play.",
   "features": [
     [
       "Desktop and mobile layouts",
@@ -24,7 +24,7 @@
     ],
     [
       "Flexible reading",
-      "Adjust page text size and appearance; the preview includes supported PDF and DOCX offline viewing."
+      "The DeskLens candidate includes Reader Mode, adjustable text size and appearance. Downloaded files can be opened with supported Android apps."
     ]
   ]
 }

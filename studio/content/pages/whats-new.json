@@ -1,10 +1,46 @@
 {
-  "eyebrow":"Studio / Updates", "title":"What’s new at the studio.", "seo_title":"Verified studio and app updates",
-  "description":"A compact record of verified website improvements and documented product preview updates, without announcing unverified releases.",
-  "sections":[
-    {"heading":"A clearer studio website", "text":"The studio site now separates the studio introduction from the Apps directory, gives each current product an individual overview, and provides light and dark modes, FAQ and product guidance. This update introduces the philosophy, selection and transparency resources.", "link":"/philosophy/", "label":"Read our approach"},
-    {"heading":"Open Browser Test 2", "text":"The verified Android development preview supports persistent ordinary tab state and excludes private tabs from restored regular sessions. Emulator regression checks passed; physical-device acceptance remains pending. It is a separate debug-signed preview, not a Google Play production release.", "link":"/work/open-browser/release-notes/", "label":"Read Test 2 release notes"},
-    {"heading":"Other product availability", "text":"PassAlong remains a restricted community-sharing alpha. PaperFill and Offline Assistant are in development. No further public app listing or launch date is announced here. The Apps directory records their separate current statuses.", "link":"/apps/", "label":"Check availability"}
+  "eyebrow": "Studio / Updates",
+  "title": "What’s new at the studio.",
+  "seo_title": "Verified studio and app updates",
+  "description": "A compact record of verified website improvements and documented product preview updates, without announcing unverified releases.",
+  "sections": [
+    {
+      "heading": "A clearer studio website",
+      "text": "The studio site now separates the studio introduction from the Apps directory, gives each current product an individual overview, and provides light and dark modes, FAQ and product guidance. This update introduces the philosophy, selection and transparency resources.",
+      "link": "/philosophy/",
+      "label": "Read our approach"
+    },
+    {
+      "heading": "Introducing DeskLens Browser",
+      "text": "The browser project has a new independent name and browser-window mark. The DeskLens candidate is undergoing release preparation; the separately signed historical Test 2 APK remains available. No Google Play production release is announced.",
+      "link": "/work/open-browser/",
+      "label": "Explore DeskLens"
+    },
+    {
+      "heading": "Open Browser Test 2",
+      "text": "The verified Android development preview supports persistent ordinary tab state and excludes private tabs from restored regular sessions. Emulator regression checks passed; physical-device acceptance remains pending. It is a separate debug-signed preview, not a Google Play production release.",
+      "link": "/work/open-browser/release-notes/",
+      "label": "Read Test 2 release notes"
+    },
+    {
+      "heading": "Other product availability",
+      "text": "PassAlong remains a restricted community-sharing alpha. PaperFill and Offline Assistant are in development. No further public app listing or launch date is announced here. The Apps directory records their separate current statuses.",
+      "link": "/apps/",
+      "label": "Check availability"
+    }
   ],
-  "related":[{"href":"/work/open-browser/download/","label":"Verified browser preview download"},{"href":"/faq/","label":"Studio FAQ"},{"href":"/support/","label":"Help centre"}]
+  "related": [
+    {
+      "href": "/work/open-browser/download/",
+      "label": "Verified browser preview download"
+    },
+    {
+      "href": "/faq/",
+      "label": "Studio FAQ"
+    },
+    {
+      "href": "/support/",
+      "label": "Help centre"
+    }
+  ]
 }

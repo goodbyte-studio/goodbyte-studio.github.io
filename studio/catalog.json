@@ -13,16 +13,16 @@
   "products": [
     {
       "id": "open-browser",
-      "name": "Open Browser",
+      "name": "DeskLens Browser",
       "kind": "app",
       "category": "experiments",
-      "status": "Experimental · Test 2",
+      "status": "Play preparation · historical Test 2",
       "platform": "Android",
-      "color": "#9dbdcc",
-      "icon": "/assets/studio/open-browser.png",
-      "headline": "A desktop view in your pocket.",
-      "short": "An experimental Android browser with desktop-oriented layouts, bookmarks and session management.",
-      "description": "Experimental Android browser preview for desktop website view and mobile page layouts, with bookmarks and ordinary tab-session management. Test 2 passed Android emulator tab-persistence checks; site compatibility and sign-in requirements still apply.",
+      "color": "#4a66d8",
+      "icon": "/assets/studio/desklens.png",
+      "headline": "Desktop-style browsing, right on your phone.",
+      "short": "A lightweight Android browser for desktop-oriented layouts, organized tabs and ordinary browsing sessions.",
+      "description": "DeskLens Browser, formerly Open Browser, is a lightweight Android browser for desktop-style and mobile page layouts. The historical Open Browser Test 2 APK remains available; the new DeskLens release is in preparation, not published on Google Play. Website access and compatibility remain site-controlled.",
       "tags": [
         "Android",
         "Browser",

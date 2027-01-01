@@ -16,7 +16,7 @@ with sync_playwright() as pw:
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(base+'/')
   assert page.locator('#directory article').count()==0
-  assert all(n not in page.locator('body').inner_text() for n in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
+  assert all(n not in page.locator('body').inner_text() for n in ('Open Browser','DeskLens Browser','PassAlong','PaperFill','Offline Assistant'))
   assert page.locator('link[rel=canonical]').get_attribute('href')==CANONICAL
   assert page.locator('.studio-hero h1').count()==1 and page.locator('.studio-hero a[href^="/work/"]').count()==0
   page.goto(base+'/apps/')

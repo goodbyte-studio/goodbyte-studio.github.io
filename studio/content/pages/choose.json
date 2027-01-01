@@ -1,12 +1,64 @@
 {
-  "eyebrow":"Studio / Selection guide", "title":"Find the right tool.", "seo_title":"Compare Android and web apps",
-  "description":"Compare The Offbeat Studio’s four current software projects by purpose, documented platforms, network and privacy considerations, and real release availability.",
-  "choices":[
-    {"name":"Open Browser","status":"Experimental Test 2","purpose":"Try desktop-style and mobile website layouts with ordinary tabs and bookmarks.","platform":"Android 7.0+ preview","network":"Website loading uses network access; browser state and private session boundaries are described separately.","link":"/work/open-browser/","privacy":"/work/open-browser/privacy/"},
-    {"name":"PassAlong","status":"Restricted alpha","purpose":"Give, request or lend useful items through a community-sharing experience.","platform":"Restricted Android and web previews","network":"Community listings and communication depend on connected services; public registration is not open.","link":"/work/passalong/","privacy":"/work/passalong/privacy/"},
-    {"name":"PaperFill","status":"In development","purpose":"Prepare PDF form fields, reusable details and filled document exports.","platform":"Android and web prototypes","network":"Local document handling is a design priority; check current prototype boundaries rather than assuming all features are available.","link":"/work/paperfill/","privacy":"/work/paperfill/privacy/"},
-    {"name":"Offline Assistant","status":"In development","purpose":"Explore an offline-first personal assistant with optional online tools and user-controlled routines.","platform":"Android prototype","network":"Local and connected capabilities are distinct; some functions may require optional online services and device permissions.","link":"/work/android-assistant/","privacy":"/work/android-assistant/privacy/"}
+  "eyebrow": "Studio / Selection guide",
+  "title": "Find the right tool.",
+  "seo_title": "Compare Android and web apps",
+  "description": "Compare The Offbeat Studio’s four current software projects by purpose, documented platforms, network and privacy considerations, and real release availability.",
+  "choices": [
+    {
+      "name": "DeskLens Browser",
+      "status": "Play preparation · historical Test 2",
+      "purpose": "Try desktop-style and mobile website layouts with ordinary tabs and bookmarks.",
+      "platform": "Android 7.0+ historical preview",
+      "network": "Website loading uses network access; browser state and private session boundaries are described separately.",
+      "link": "/work/open-browser/",
+      "privacy": "/work/open-browser/privacy/"
+    },
+    {
+      "name": "PassAlong",
+      "status": "Restricted alpha",
+      "purpose": "Give, request or lend useful items through a community-sharing experience.",
+      "platform": "Restricted Android and web previews",
+      "network": "Community listings and communication depend on connected services; public registration is not open.",
+      "link": "/work/passalong/",
+      "privacy": "/work/passalong/privacy/"
+    },
+    {
+      "name": "PaperFill",
+      "status": "In development",
+      "purpose": "Prepare PDF form fields, reusable details and filled document exports.",
+      "platform": "Android and web prototypes",
+      "network": "Local document handling is a design priority; check current prototype boundaries rather than assuming all features are available.",
+      "link": "/work/paperfill/",
+      "privacy": "/work/paperfill/privacy/"
+    },
+    {
+      "name": "Offline Assistant",
+      "status": "In development",
+      "purpose": "Explore an offline-first personal assistant with optional online tools and user-controlled routines.",
+      "platform": "Android prototype",
+      "network": "Local and connected capabilities are distinct; some functions may require optional online services and device permissions.",
+      "link": "/work/android-assistant/",
+      "privacy": "/work/android-assistant/privacy/"
+    }
   ],
-  "sections":[{"heading":"Choose by your actual task", "text":"These projects solve different problems. Check the product overview, supported platform and current availability before attempting installation or relying on a prototype. No production Google Play listing is verified at present."}],
-  "related":[{"href":"/apps/","label":"Browse all products"},{"href":"/faq/","label":"Questions about availability"},{"href":"/support/","label":"Help centre"}]
+  "sections": [
+    {
+      "heading": "Choose by your actual task",
+      "text": "These projects solve different problems. Check the product overview, supported platform and current availability before attempting installation or relying on a prototype. No production Google Play listing is verified at present."
+    }
+  ],
+  "related": [
+    {
+      "href": "/apps/",
+      "label": "Browse all products"
+    },
+    {
+      "href": "/faq/",
+      "label": "Questions about availability"
+    },
+    {
+      "href": "/support/",
+      "label": "Help centre"
+    }
+  ]
 }

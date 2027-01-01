@@ -17,18 +17,18 @@ Independent Android and web software studio. Product statuses are explicitly lab
 - [Official public Google Play developer profile](https://play.google.com/store/apps/dev?id=5277727431790623627) — individual app listings are not yet verified.
 
 ## Products
-- [Open Browser](https://theoffbeatstudio.in/work/open-browser/): Experimental · Test 2. Experimental Android browser preview for desktop website view and mobile page layouts, with bookmarks and ordinary tab-session management. Test 2 passed Android emulator tab-persistence checks; site compatibility and sign-in requirements still apply.
+- [DeskLens Browser](https://theoffbeatstudio.in/work/open-browser/): Play preparation · historical Test 2. DeskLens Browser, formerly Open Browser, is a lightweight Android browser for desktop-style and mobile page layouts. The historical Open Browser Test 2 APK remains available; the new DeskLens release is in preparation, not published on Google Play. Website access and compatibility remain site-controlled.
 - [PassAlong](https://theoffbeatstudio.in/work/passalong/): Restricted alpha. Restricted community sharing and lending alpha for giving, requesting and lending useful items. The web and Android development previews are restricted; public registration is not open.
 - [PaperFill](https://theoffbeatstudio.in/work/paperfill/): In development. Document-filling studio in development: Android and web PDF form-filling prototypes for reviewing detected fields, reusable details and filled PDF exports. On-device OCR work remains part of the Android development scope; no public production release.
 - [Offline Assistant](https://theoffbeatstudio.in/work/android-assistant/): In development. Offline-first Android personal assistant in development, with local model options, optional online capabilities and user-controlled routines. No public production release is available.
 
 ## Product resources
-- [Open Browser — About](https://theoffbeatstudio.in/work/open-browser/about/)
-- [Open Browser — Download](https://theoffbeatstudio.in/work/open-browser/download/)
-- [Open Browser — Privacy](https://theoffbeatstudio.in/work/open-browser/privacy/)
-- [Open Browser — Support](https://theoffbeatstudio.in/work/open-browser/support/)
-- [Open Browser — Getting started](https://theoffbeatstudio.in/work/open-browser/getting-started/)
-- [Open Browser — Release notes](https://theoffbeatstudio.in/work/open-browser/release-notes/)
+- [DeskLens Browser — About](https://theoffbeatstudio.in/work/open-browser/about/)
+- [DeskLens Browser — Download](https://theoffbeatstudio.in/work/open-browser/download/)
+- [DeskLens Browser — Privacy](https://theoffbeatstudio.in/work/open-browser/privacy/)
+- [DeskLens Browser — Support](https://theoffbeatstudio.in/work/open-browser/support/)
+- [DeskLens Browser — Getting started](https://theoffbeatstudio.in/work/open-browser/getting-started/)
+- [DeskLens Browser — Release notes](https://theoffbeatstudio.in/work/open-browser/release-notes/)
 - [PassAlong — About](https://theoffbeatstudio.in/work/passalong/about/)
 - [PassAlong — Availability](https://theoffbeatstudio.in/work/passalong/availability/)
 - [PassAlong — Privacy](https://theoffbeatstudio.in/work/passalong/privacy/)

@@ -26,7 +26,7 @@ assert (ROOT/'goodbyte-studio-site/sitemap.xml').read_text().count(base)==1
 if (ROOT/'CNAME').exists(): assert (ROOT/'CNAME').read_text().strip()=='theoffbeatstudio.in'
 # Domain setting is managed separately; this PR must not add or overwrite a CNAME.
 catalog=json.loads((ROOT/'studio/catalog.json').read_text())
-assert [p['name'] for p in catalog['products']]==['Open Browser','PassAlong','PaperFill','Offline Assistant']
+assert [p['name'] for p in catalog['products']]==['DeskLens Browser','PassAlong','PaperFill','Offline Assistant']
 assert 'concepts' not in catalog
 for path in ['games/','upcoming/','services/','work/novelforge/','work/brief-to-page/','work/talefm/','work/adtivio/']:
  assert base+path not in locs
