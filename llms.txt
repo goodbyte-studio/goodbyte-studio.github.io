@@ -14,7 +14,7 @@ Independent Android and web software studio. Product statuses are explicitly lab
 - [Compare Android and web apps](https://theoffbeatstudio.in/choose/)
 - [Security, privacy and release transparency](https://theoffbeatstudio.in/security/)
 - [Privacy](https://theoffbeatstudio.in/privacy/)
-- [Official public Google Play developer profile](https://play.google.com/store/apps/dev?id=5277727431790623627) — individual app listings are not yet verified.
+- [Official public Google Play developer profile](https://play.google.com/store/apps/dev?id=5277727431790623627) â€” individual app listings are not yet verified.
 
 ## Products
 - [DeskLens Browser](https://theoffbeatstudio.in/work/open-browser/): Play preparation Â· historical Test 2. DeskLens Browser, formerly Open Browser, is a lightweight Android browser for desktop-style and mobile page layouts. The historical Open Browser Test 2 APK remains available; the new DeskLens release is in preparation, not published on Google Play. Website access and compatibility remain site-controlled.
@@ -23,23 +23,23 @@ Independent Android and web software studio. Product statuses are explicitly lab
 - [Offline Assistant](https://theoffbeatstudio.in/work/android-assistant/): In development. Offline-first Android personal assistant in development, with local model options, optional online capabilities and user-controlled routines. No public production release is available.
 
 ## Product resources
-- [DeskLens Browser — About](https://theoffbeatstudio.in/work/open-browser/about/)
-- [DeskLens Browser — Download](https://theoffbeatstudio.in/work/open-browser/download/)
-- [DeskLens Browser — Privacy](https://theoffbeatstudio.in/work/open-browser/privacy/)
-- [DeskLens Browser — Support](https://theoffbeatstudio.in/work/open-browser/support/)
-- [DeskLens Browser — Getting started](https://theoffbeatstudio.in/work/open-browser/getting-started/)
-- [DeskLens Browser — Release notes](https://theoffbeatstudio.in/work/open-browser/release-notes/)
-- [PassAlong — About](https://theoffbeatstudio.in/work/passalong/about/)
-- [PassAlong — Availability](https://theoffbeatstudio.in/work/passalong/availability/)
-- [PassAlong — Privacy](https://theoffbeatstudio.in/work/passalong/privacy/)
-- [PassAlong — Support](https://theoffbeatstudio.in/work/passalong/support/)
-- [PaperFill — About](https://theoffbeatstudio.in/work/paperfill/about/)
-- [PaperFill — Availability](https://theoffbeatstudio.in/work/paperfill/availability/)
-- [PaperFill — Privacy](https://theoffbeatstudio.in/work/paperfill/privacy/)
-- [PaperFill — Support](https://theoffbeatstudio.in/work/paperfill/support/)
-- [Offline Assistant — About](https://theoffbeatstudio.in/work/android-assistant/about/)
-- [Offline Assistant — Availability](https://theoffbeatstudio.in/work/android-assistant/availability/)
-- [Offline Assistant — Privacy](https://theoffbeatstudio.in/work/android-assistant/privacy/)
-- [Offline Assistant — Support](https://theoffbeatstudio.in/work/android-assistant/support/)
+- [DeskLens Browser â€” About](https://theoffbeatstudio.in/work/open-browser/about/)
+- [DeskLens Browser â€” Download](https://theoffbeatstudio.in/work/open-browser/download/)
+- [DeskLens Browser â€” Privacy](https://theoffbeatstudio.in/work/open-browser/privacy/)
+- [DeskLens Browser â€” Support](https://theoffbeatstudio.in/work/open-browser/support/)
+- [DeskLens Browser â€” Getting started](https://theoffbeatstudio.in/work/open-browser/getting-started/)
+- [DeskLens Browser â€” Release notes](https://theoffbeatstudio.in/work/open-browser/release-notes/)
+- [PassAlong â€” About](https://theoffbeatstudio.in/work/passalong/about/)
+- [PassAlong â€” Availability](https://theoffbeatstudio.in/work/passalong/availability/)
+- [PassAlong â€” Privacy](https://theoffbeatstudio.in/work/passalong/privacy/)
+- [PassAlong â€” Support](https://theoffbeatstudio.in/work/passalong/support/)
+- [PaperFill â€” About](https://theoffbeatstudio.in/work/paperfill/about/)
+- [PaperFill â€” Availability](https://theoffbeatstudio.in/work/paperfill/availability/)
+- [PaperFill â€” Privacy](https://theoffbeatstudio.in/work/paperfill/privacy/)
+- [PaperFill â€” Support](https://theoffbeatstudio.in/work/paperfill/support/)
+- [Offline Assistant â€” About](https://theoffbeatstudio.in/work/android-assistant/about/)
+- [Offline Assistant â€” Availability](https://theoffbeatstudio.in/work/android-assistant/availability/)
+- [Offline Assistant â€” Privacy](https://theoffbeatstudio.in/work/android-assistant/privacy/)
+- [Offline Assistant â€” Support](https://theoffbeatstudio.in/work/android-assistant/support/)
 
 No search placement or release date is guaranteed.
