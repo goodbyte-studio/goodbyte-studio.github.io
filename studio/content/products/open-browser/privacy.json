@@ -14,7 +14,7 @@
     ],
     [
       "Websites and sign-ins",
-      "DeskLens uses Android System WebView. Websites and their providers receive your network information and any content or details you submit, and their own policies apply. Websites control sign-in availability, session expiry and permitted access. The optional Google website shortcut is not an app-account or verified Google sign-in integration."
+      "DeskLens uses Android System WebView. Websites and their providers receive your network information and any content or details you submit, and their own policies apply. Websites control sign-in availability, session expiry and permitted access. No app account is created. Users may navigate to Google or other websites normally; the website controls sign-in."
     ],
     [
       "Location permissions",
