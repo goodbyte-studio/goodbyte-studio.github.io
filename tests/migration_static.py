@@ -15,7 +15,7 @@ class Page(HTMLParser):
 s=(ROOT/'index.html').read_text();p=Page();p.feed(s)
 assert len(p.ids)==len(set(p.ids))
 assert not p.cards
-assert all(name not in s for name in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
+assert all(name not in s for name in ('Open Browser','DeskLens Browser','PassAlong','PaperFill','Offline Assistant'))
 for href in p.hrefs:
  assert not any(x in href.lower() for x in ('magic-apply','gswitch','local-video-studio','manim','ctv_payables','offline-assistant'))
  if href.startswith('#') and href!='#': assert href[1:] in p.ids,href

@@ -20,7 +20,7 @@
   "faq": [
     [
       "Does it run Windows on Android?",
-      "No. Open Browser is an Android app using Android System WebView and desktop-style layouts, not a Windows emulator."
+      "No. DeskLens Browser is an Android app using Android System WebView and desktop-style layouts, not a Windows emulator."
     ],
     [
       "Does Test 2 replace my existing app?",
@@ -32,7 +32,7 @@
     ],
     [
       "Is it Google Chrome?",
-      "No. Open Browser is independent and does not support the full Chrome extension ecosystem."
+      "No. DeskLens Browser is independent and does not support the full Chrome extension ecosystem."
     ],
     [
       "Does desktop mode guarantee access?",

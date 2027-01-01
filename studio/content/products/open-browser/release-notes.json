@@ -1,5 +1,5 @@
 {
-  "title":"Open Browser release history.",
+  "title":"DeskLens Browser release history.",
   "description":"Verified public development preview history. No production release or future launch date is implied.",
   "sections":[
     ["Test 2 · 1.0-preview.2", "The published experimental Android 7.0+ preview is a separate, debug-signed installation. It does not migrate sessions or replace a previous installed app. Its verified APK and checksum are on the Download page."],

@@ -1,20 +1,28 @@
 {
   "sections": [
     [
-      "Ordinary browser state",
-      "Ordinary browsing can retain bookmarks, regular tab state, history, cookies and local website storage when enabled. Sites decide their own sign-in and session expiry. Downloaded files may remain separately on the device."
+      "Scope and developer",
+      "This policy describes DeskLens Browser (formerly Open Browser) from The Offbeat Studio. The historical Open Browser Test 2 is a separate debug preview; its documented limitations remain. DeskLens is in release preparation and is not yet published on Google Play. Questions or privacy requests: info@theoffbeatstudio.in."
+    ],
+    [
+      "Local browsing data",
+      "Ordinary bookmarks, history, tabs, cookies, website storage and preferences are stored on your device. Downloads can remain separately on your device. There is no separate studio account, remote browsing-history service, advertising SDK or analytics SDK in the current native release candidate. You can remove ordinary history and browsing storage through browser settings, clear app data in Android Settings, or uninstall the app. Downloads can be deleted separately."
     ],
     [
       "Private sessions",
-      "Private tabs avoid normal stored browsing history and are excluded from restored regular sessions. Separate cookie and website-storage profiles depend on compatible Android System WebView support. Private browsing does not hide traffic from websites or internet providers."
+      "Private tabs avoid ordinary local history and are excluded from restored regular sessions. Separate cookie and website-storage profiles depend on compatible Android System WebView support. Private browsing does not hide traffic from websites or internet providers."
     ],
     [
-      "Websites and permissions",
-      "Open Browser uses Android System WebView. Services you visit may receive network and browser information; their policies and access rules apply. Review device and site permission prompts."
+      "Websites and sign-ins",
+      "DeskLens uses Android System WebView. Websites and their providers receive your network information and any content or details you submit, and their own policies apply. Websites control sign-in availability, session expiry and permitted access. The optional Google website shortcut is not an app-account or verified Google sign-in integration."
     ],
     [
-      "Preview boundaries",
-      "Test 2 is a separate development installation. Try non-sensitive sites first and do not share passwords, session cookies, private documents or confidential page contents for feedback. This describes the documented preview, not a final production privacy policy."
+      "Location permissions",
+      "DeskLens does not request location permissions or offer GPS capture, mock location, map or place-lookup features. Websites may infer approximate location from ordinary network connection information. The historic Test 2 preview is a separate build with different features."
+    ],
+    [
+      "Security and your choices",
+      "User-visited legacy HTTP sites and their resources can use unencrypted connections; HTTP pages are marked insecure. Invalid TLS certificates are blocked. Tracker and ad blocking uses local rules, and is configurable in settings. The browser itself serves no ads. Guests can browse without a studio account. Contact info@theoffbeatstudio.in for help or privacy questions."
     ]
   ]
 }

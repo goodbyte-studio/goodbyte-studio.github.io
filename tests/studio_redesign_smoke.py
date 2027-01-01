@@ -87,7 +87,7 @@ with sync_playwright() as pw:
   assert page.locator('.studio-hero [data-slide],#feature-controls').count()==0
   assert page.locator('.studio-hero a[href^="/work/"]').count()==0
   assert page.locator('#directory article').count()==0 and page.locator('.principle').count()==4
-  assert all(x not in page.locator('body').inner_text() for x in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
+  assert all(x not in page.locator('body').inner_text() for x in ('Open Browser','DeskLens Browser','PassAlong','PaperFill','Offline Assistant'))
   assert page.locator('.site-header .brand img').get_attribute('src')=='/assets/brand-mark-dark.svg'
   if width<=820:
    assert page.locator('.nav-links').is_hidden()
@@ -146,7 +146,7 @@ with sync_playwright() as pw:
     page.screenshot(path=str(Path(shots)/((route.strip('/').replace('/','-') or 'home')+'-light-'+str(width)+'.png')),full_page=True,animations='disabled')
   page.goto(origin+'/')
   assert page.locator('#directory article').count()==0 and page.locator('.principle').count()==4
-  assert all(x not in page.locator('body').inner_text() for x in ('Open Browser','PassAlong','PaperFill','Offline Assistant'))
+  assert all(x not in page.locator('body').inner_text() for x in ('Open Browser','DeskLens Browser','PassAlong','PaperFill','Offline Assistant'))
   assert page.locator('.studio-hero [data-slide],#feature-controls').count()==0
   page.goto(origin+'/apps/')
   page.locator('#search').fill('paperfill');assert page.locator('#directory article:visible').count()==1
